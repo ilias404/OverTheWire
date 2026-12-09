@@ -409,6 +409,22 @@ diff passwords.old passwords.new
 
 **Password:** `OQxXZjELndr90zuhOTDYBEomI0SZITXI`
 
+## Level 18 → 19 — Bypassing the Login Shell
+
+**Objective:** Retrieve the password for `bandit19` from the `readme` file despite the modified `.bashrc` automatically logging you out.
+
+**Reading the file directly through SSH:**
+
+```bash
+ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme
+```
+
+Instead of opening an interactive shell, SSH executes `cat readme` directly on the remote machine and displays its contents.
+
+<img width="799" height="322" alt="image" src="https://github.com/user-attachments/assets/6824d06f-7ac1-4920-a741-514e51314d7f" />
+
+**Password:** `KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI`
+
 
 
 
