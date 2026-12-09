@@ -52,7 +52,7 @@ cat ./-
 
 The `./` prefix ensures `-` is interpreted as a filename rather than an option.
 
-<img width="651" height="652" alt="Level 1 to 2 investigation" src="https://github.com/user-attachments/assets/2a0db8de-cca2-4019-b069-e6852e40b888" />
+<img width="394" height="165" alt="image" src="https://github.com/user-attachments/assets/94f1a4b3-3872-4703-99d2-07f0371fe90a" />
 
 **Password:** `PK8fYLZg2hnHSz83plBL1iEPKdD3QToB`
 
@@ -66,7 +66,7 @@ cat ./--spaces\ in\ this\ filename--
 
 The backslash escapes spaces so the shell treats the entire filename as one argument.
 
-<img width="710" height="250" alt="Level 2 to 3 solution" src="https://github.com/user-attachments/assets/a9052c21-5f40-4c6e-bbbe-b57da9808806" />
+<img width="710" height="250" alt="image" src="https://github.com/user-attachments/assets/a9050c21-5f40-4c6e-bbbe-b57da9808806" />
 
 **Password:** `7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME`
 
