@@ -541,7 +541,7 @@ The script contains the logic used to generate a temporary filename and copy the
 **Calculating the temporary filename:**
 
 ```bash
-echo I am user bandit22 | md5sum | cut -d ' ' -f 1
+echo I am user bandit23 | md5sum | cut -d ' ' -f 1
 ```
 
 - `echo`: Outputs the specified text.
@@ -551,14 +551,14 @@ echo I am user bandit22 | md5sum | cut -d ' ' -f 1
 **Reading the password:**
 
 ```bash
-cat /tmp/8169b67bd894ddbb4412f91573b38db3
+cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 ```
 
 The temporary file contains the password for the next level.
 
-<img width="742" height="409" alt="image" src="https://github.com/user-attachments/assets/27f443d4-bd34-4890-a009-e6d2d7a50042" />
+<img width="634" height="452" alt="image" src="https://github.com/user-attachments/assets/5c4ee63c-7582-436c-96ff-8080fde0da36" />
 
-**Password:** `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz`
+**Password:** `gKXDTAXnIz3OBxiPjRZ2uqutUlPZrBsw`
 
 
 
