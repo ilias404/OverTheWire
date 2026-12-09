@@ -396,6 +396,18 @@ Submit the current `bandit16` password. The service responds with an SSH private
 
 **Next step:** Save the private key to a file and set its permissions to `600` before using it to connect as `bandit17`.
 
+## Level 17 → 18 — Comparing Files
+
+**Objective:** Find the password for `bandit18` by identifying the only line that differs between `passwords.old` and `passwords.new`.
+
+**Comparing the files:**
+
+```bash
+diff passwords.old passwords.new
+```
+<img width="487" height="135" alt="image" src="https://github.com/user-attachments/assets/0423bbde-7892-45ff-ad0f-6cb0ffc6fe4e" />
+
+**Password:** `OQxXZjELndr90zuhOTDYBEomI0SZITXI`
 
 
 
