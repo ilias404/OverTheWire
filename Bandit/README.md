@@ -163,10 +163,64 @@ sort data.txt | uniq -u
 **Objective:** Find a human-readable string in `data.txt`, preceded by several `=` characters.
 
 ```bash
-strings data.txt | grep "==="
+strings data.txt | grep "="
 ```
 
 `strings` extracts printable character sequences, while `grep` filters the results for the specified pattern.
 
-<!-- Add terminal screenshot and password after completing the level. -->
+<img width="453" height="369" alt="image" src="https://github.com/user-attachments/assets/d1862d53-b7d5-41db-910f-3f65eccf35e9" />
+
+**Password:** `B0s2khmbT9u0geKuOoVGW3JZKhndE3BG`
+
+## Level 10 → 11 — Base64 Decoding
+
+**Objective:** Retrieve the password stored in `data.txt`, which contains Base64-encoded data.
+
+```bash
+base64 -d data.txt
+```
+
+The `base64` utility decodes the file using the `-d` option, converting the encoded content back into readable text.
+
+<img width="472" height="143" alt="image" src="https://github.com/user-attachments/assets/91bd6fa0-e15d-4aa6-a879-ecb7b454c524" />
+
+**Password:** `pYfOY6HwUsDj5rL9UvyhU7MCmv8vN5Ro`
+
+## Level 11 → 12 — ROT13
+
+**Objective:** Retrieve the password stored in `data.txt`, where all lowercase and uppercase letters have been rotated by 13 positions.
+
+```bash
+tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
+```
+
+`tr` translates each letter to the one 13 positions ahead in the alphabet. This reverses the ROT13 transformation and reveals the original text.
+
+<img width="606" height="194" alt="image" src="https://github.com/user-attachments/assets/7c9206fc-f453-43c2-bcca-f2562d0a911d" />
+
+**Password:** `GROozWPO8QyN0mGrjUkID0WCYkZiQxrN`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Level 11 → 12
+
+**Objective:** The password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions
+
+
 
