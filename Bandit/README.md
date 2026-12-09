@@ -191,10 +191,10 @@ The `base64` utility decodes the file using the `-d` option, converting the enco
 **Objective:** Retrieve the password stored in `data.txt`, where all lowercase and uppercase letters have been rotated by 13 positions.
 
 ```bash
-tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 ```
 
-`tr` translates each letter to the one 13 positions ahead in the alphabet. This reverses the ROT13 transformation and reveals the original text.
+`cat` displays the file contents and pipes them to `tr`, which rotates each letter by 13 positions to reverse the ROT13 transformation.
 
 <img width="606" height="194" alt="image" src="https://github.com/user-attachments/assets/7c9206fc-f453-43c2-bcca-f2562d0a911d" />
 
@@ -205,22 +205,6 @@ tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-## Level 11 → 12
-
-**Objective:** The password for the next level is stored in the file data.txt, where all lowercase (a-z) and uppercase (A-Z) letters have been rotated by 13 positions
 
 
 
