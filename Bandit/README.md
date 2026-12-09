@@ -337,3 +337,27 @@ The service validates the submitted password and returns the next level's passwo
 
 **Password:** `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7`
 
+## Level 15 → 16 — SSL/TLS with OpenSSL
+
+**Objective:** Retrieve the password for `bandit16` by submitting the current `bandit15` password to localhost port `30001` over an SSL/TLS connection.
+
+**Connecting to the SSL/TLS service:**
+
+```bash
+openssl s_client -connect localhost:30001
+```
+
+`openssl s_client` establishes an encrypted SSL/TLS connection to the specified host and port.
+
+Once connected, submit the current `bandit15` password. The service validates it and returns the next password if correct.
+
+- `openssl`: OpenSSL toolkit.
+- `s_client`: SSL/TLS client mode.
+- `-connect`: Specifies the destination.
+- `localhost:30001`: Target host and port.
+
+<img width="716" height="448" alt="image" src="https://github.com/user-attachments/assets/d99ce30a-7228-456c-926f-974af1a37548" />
+
+<img width="323" height="141" alt="image" src="https://github.com/user-attachments/assets/ca2f322a-6185-4fb9-b3dd-5b50dc9fd095" />
+
+**Password:** `kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V`
