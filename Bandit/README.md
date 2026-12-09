@@ -361,3 +361,48 @@ Once connected, submit the current `bandit15` password. The service validates it
 <img width="323" height="141" alt="image" src="https://github.com/user-attachments/assets/ca2f322a-6185-4fb9-b3dd-5b50dc9fd095" />
 
 **Password:** `kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V`
+
+## Level 16 → 17 — Nmap & SSL/TLS
+
+**Objective:** Find the SSL/TLS service listening on localhost and retrieve the SSH private key for `bandit17`.
+
+**Scanning ports:**
+
+```bash
+nmap -p 31000-32000 localhost -sCV
+```
+
+- `-p 31000-32000`: Scans ports in the specified range.
+- `-sC`: Runs default NSE scripts.
+- `-sV`: Detects service versions.
+
+The scan identifies the available services. Port `31790` is one of the SSL/TLS services.
+
+<img width="956" height="1004" alt="Nmap scan results" src="https://github.com/user-attachments/assets/d20f95d2-5ccf-40f6-afb7-a24ceebe9c7d" />
+
+**Connecting to the SSL/TLS service:**
+
+```bash
+ncat --ssl localhost 31790
+```
+
+- `ncat`: Establishes a network connection.
+- `--ssl`: Enables SSL/TLS encryption.
+- `localhost 31790`: Connects to port `31790` on the local machine.
+
+Submit the current `bandit16` password. The service responds with an SSH private key for the next level.
+
+<img width="663" height="831" alt="SSH private key returned by the service" src="https://github.com/user-attachments/assets/56c8fd29-623d-42d2-a887-115e4922626a" />
+
+**Next step:** Save the private key to a file and set its permissions to `600` before using it to connect as `bandit17`.
+
+
+
+
+
+
+
+
+
+
+
