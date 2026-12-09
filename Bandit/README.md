@@ -516,7 +516,49 @@ The script contains the logic executed by cron. Investigating it reveals how the
 **Password:** `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz`
 
 
+## Level 22 → 23 — Cron Jobs & MD5 Hashing
 
+**Objective:** Retrieve the password for `bandit23` by investigating the scheduled cron job and understanding the script it executes.
+
+**Inspecting cron configuration:**
+
+```bash
+cd /etc/cron.d/
+ls
+cat cronjob_bandit23
+```
+
+The configuration identifies the script executed periodically by cron.
+
+**Inspecting the scheduled script:**
+
+```bash
+cat /usr/bin/cronjob_bandit23.sh
+```
+
+The script contains the logic used to generate a temporary filename and copy the password into it.
+
+**Calculating the temporary filename:**
+
+```bash
+echo I am user bandit22 | md5sum | cut -d ' ' -f 1
+```
+
+- `echo`: Outputs the specified text.
+- `md5sum`: Calculates its MD5 hash.
+- `cut -d ' ' -f 1`: Extracts the hash from the output.
+
+**Reading the password:**
+
+```bash
+cat /tmp/8169b67bd894ddbb4412f91573b38db3
+```
+
+The temporary file contains the password for the next level.
+
+<img width="742" height="409" alt="image" src="https://github.com/user-attachments/assets/27f443d4-bd34-4890-a009-e6d2d7a50042" />
+
+**Password:** `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz`
 
 
 
