@@ -313,9 +313,7 @@ nmap localhost
 
 Nmap scans localhost and identifies open TCP ports and their associated services. Port `30000` was found open and identified as `ndmps`.
 
-<img width="611" height="273" alt="image" src="[https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3](https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3)" />
-
-
+<img width="611" height="273" alt="image" src="https://github.com/user-attachments/assets/a0723e5d-fe0e-4e54-b09c-991498cc2497" />
 
 **Connecting to the service:**
 
@@ -335,7 +333,7 @@ aaWecNkG4FhxJQxz07uiwzVP6bJiYS65
 
 The service validates the submitted password and returns the next level's password if it is correct.
 
-<img width="358" height="95" alt="image" src="[https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180](https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180)" />
+<img width="358" height="95" alt="image" src="https://github.com/user-attachments/assets/fcb10ec3-2149-45f0-821b-e2665d807d07" />
 
 **Password:** `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7`
 
