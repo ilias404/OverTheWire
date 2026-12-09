@@ -305,19 +305,19 @@ cat /etc/bandit_pass/bandit14
 
 **Objective:** Retrieve the password for `bandit15` by submitting the current `bandit14` password to a service listening on localhost port `30000`.
 
-**1. Scan localhost for open ports:**
+**Scanning open ports:**
 
 ```bash
 nmap localhost
 ```
 
-Nmap identifies open TCP ports and their associated services.
+Nmap scans localhost and identifies open TCP ports and their associated services. Port `30000` was found open and identified as `ndmps`.
 
-Port `30000` was found open and identified as `ndmps`.
+<img width="611" height="273" alt="image" src="[https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3](https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3)" />
 
-<img width="611" height="273" alt="image" src="https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3" />
 
-**2. Connect to the service using Netcat:**
+
+**Connecting to the service:**
 
 ```bash
 nc localhost 30000
@@ -335,6 +335,7 @@ aaWecNkG4FhxJQxz07uiwzVP6bJiYS65
 
 The service validates the submitted password and returns the next level's password if it is correct.
 
-<img width="358" height="95" alt="image" src="https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180" />
+<img width="358" height="95" alt="image" src="[https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180](https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180)" />
 
 **Password:** `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7`
+
