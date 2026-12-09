@@ -250,7 +250,6 @@ Repeat the process until you reach a readable text file containing the password.
 **Password:** `qQYQiHOBPR8zR61qxYqX45quvihF2uzk`
 
 
-
 ## Level 13 → 14 — SSH Private Key Authentication
 
 **Objective:** Access the `bandit14` account using the provided SSH private key and retrieve its password.
@@ -301,3 +300,41 @@ cat /etc/bandit_pass/bandit14
 
 **Password:** `aaWecNkG4FhxJQxz07uiwzVP6bJiYS65`
 
+
+## Level 14 → 15 — Nmap & Netcat
+
+**Objective:** Retrieve the password for `bandit15` by submitting the current `bandit14` password to a service listening on localhost port `30000`.
+
+**1. Scan localhost for open ports:**
+
+```bash
+nmap localhost
+```
+
+Nmap identifies open TCP ports and their associated services.
+
+Port `30000` was found open and identified as `ndmps`.
+
+<img width="611" height="273" alt="image" src="https://github.com/user-attachments/assets/9f6e5d4d-3dd5-4baf-8324-1651f16505d3" />
+
+**2. Connect to the service using Netcat:**
+
+```bash
+nc localhost 30000
+```
+
+Submit the current `bandit14` password:
+
+```text
+aaWecNkG4FhxJQxz07uiwzVP6bJiYS65
+```
+
+- `nc`: Establishes a TCP connection.
+- `localhost`: Targets the local machine.
+- `30000`: Specifies the destination port.
+
+The service validates the submitted password and returns the next level's password if it is correct.
+
+<img width="358" height="95" alt="image" src="https://github.com/user-attachments/assets/b6c7a17a-2165-4476-b41a-fdc41b24d180" />
+
+**Password:** `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7`
