@@ -478,8 +478,42 @@ If the password is correct, the binary sends the password for `bandit21` through
 
 <img width="380" height="105" alt="image" src="https://github.com/user-attachments/assets/262af1cd-7183-43f2-b39f-0d50c9e41ffe" />
 
-
 **Password:** `bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY`
+
+
+
+## Level 21 → 22 — Cron Jobs
+
+**Objective:** Retrieve the password for `bandit22` by investigating a program that runs automatically through cron.
+
+**Inspecting cron configuration:**
+
+```bash
+cd /etc/cron.d/
+ls
+```
+
+The `/etc/cron.d/` directory contains system-wide cron job configurations.
+
+**Reading the Bandit cron job:**
+
+```bash
+cat cronjob_bandit22
+```
+
+The configuration reveals that `/usr/bin/cronjob_bandit22.sh` runs as `bandit22` every minute.
+
+**Inspecting the scheduled script:**
+
+```bash
+cat /usr/bin/cronjob_bandit22.sh
+```
+
+The script contains the logic executed by cron. Investigating it reveals how the next level's password is made accessible.
+
+<img width="664" height="337" alt="image" src="https://github.com/user-attachments/assets/663b5060-d4fc-4057-9d21-f04c588a76e0" />
+
+**Password:** `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz`
 
 
 
