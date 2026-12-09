@@ -425,6 +425,62 @@ Instead of opening an interactive shell, SSH executes `cat readme` directly on t
 
 **Password:** `KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI`
 
+## Level 19 → 20 — Setuid Binary
+
+**Objective:** Use the provided setuid binary to access the password for `bandit20`.
+
+**Executing the binary:**
+
+```bash
+./bandit20-do
+```
+
+Running the binary without arguments displays its usage instructions. It allows commands to be executed with the privileges of its owner (`bandit20`).
+
+**Reading the next level's password:**
+
+```bash
+./bandit20-do cat /etc/bandit_pass/bandit20
+```
+
+The binary executes `cat` with `bandit20` privileges, allowing access to the otherwise restricted password file.
+
+<img width="618" height="302" alt="image" src="https://github.com/user-attachments/assets/1e56f4ab-cbb3-420d-8450-05b743a4a9ab" />
+
+**Password:** `4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA`
+
+
+## Level 20 → 21 — Setuid & Netcat
+
+**Objective:** Retrieve the password for `bandit21` by connecting to a local listening port and submitting the current `bandit20` password.
+
+**Starting a local listener:**
+
+```bash
+nc -lvnp 7272
+```
+
+This starts a Netcat listener on port `7272`, waiting for an incoming connection.
+
+**Connecting with the setuid binary:**
+
+Open another SSH session as `bandit20` and run:
+
+```bash
+./suconnect 7272
+```
+
+The binary connects to `localhost:7272` and waits for a line of text. Submit the current `bandit20` password in the Netcat listener.
+
+If the password is correct, the binary sends the password for `bandit21` through the connection.
+
+<img width="428" height="167" alt="image" src="https://github.com/user-attachments/assets/dfe9fb39-dc53-497f-b56e-85164f6ea4e1" />
+
+<img width="380" height="105" alt="image" src="https://github.com/user-attachments/assets/262af1cd-7183-43f2-b39f-0d50c9e41ffe" />
+
+
+**Password:** `bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY`
+
 
 
 
