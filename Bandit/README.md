@@ -251,7 +251,53 @@ Repeat the process until you reach a readable text file containing the password.
 
 
 
+## Level 13 → 14 — SSH Private Key Authentication
 
+**Objective:** Access the `bandit14` account using the provided SSH private key and retrieve its password.
 
+**1. Copy the private SSH key to the host machine.**
 
+Create a new file using Nano:
+
+```bash
+nano sshkey.private
+```
+
+Paste the private key obtained from the Bandit server into the file and save it.
+
+<img width="668" height="815" alt="Copying the SSH private key" src="https://github.com/user-attachments/assets/fec89c41-94db-42ee-bc77-69f7bded2643" />
+
+<img width="680" height="756" alt="Creating the private key file with Nano" src="https://github.com/user-attachments/assets/73dfa70d-d58e-4eed-b748-f223b2b8732e" />
+
+**2. Set the correct permissions.**
+
+```bash
+chmod 600 sshkey.private
+```
+
+This restricts access to the private key, allowing only its owner to read and write it.
+
+**3. Connect to `bandit14` using the private key.**
+
+```bash
+ssh -i sshkey.private bandit14@bandit.labs.overthewire.org -p 2220
+```
+
+- `-i`: Specifies the private SSH key.
+- `bandit14`: The target username.
+- `-p 2220`: Specifies the SSH port.
+
+<img width="860" height="640" alt="SSH connection using the private key" src="https://github.com/user-attachments/assets/cb140fb7-5458-47f3-94e6-b562f30708ae" />
+
+**4. Retrieve the password.**
+
+Once connected as `bandit14`, read the password file:
+
+```bash
+cat /etc/bandit_pass/bandit14
+```
+
+<img width="474" height="83" alt="Reading the bandit14 password" src="https://github.com/user-attachments/assets/1c548a06-c472-428e-915c-037d8bf49976" />
+
+**Password:** `aaWecNkG4FhxJQxz07uiwzVP6bJiYS65`
 
