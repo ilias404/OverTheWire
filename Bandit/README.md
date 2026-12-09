@@ -1,127 +1,172 @@
 # OverTheWire: Bandit
 
-## About
-Bandit is a wargame designed to teach Linux fundamentals
-and basic security concepts through progressively challenging levels.
+A practical walkthrough of [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), documenting Linux challenges through command-line investigations and solutions.
 
-**Platform:** OverTheWire
-**Category:** Linux / Command Line / Security Fundamentals
-**Difficulty:** Beginner
+## Progress
+
+| Levels | Topics |
+|---|---|
+| 0 | SSH connection |
+| 0 → 1 | Reading files |
+| 1 → 2 | Special filenames |
+| 2 → 3 | Spaces in filenames |
+| 3 → 4 | Hidden files |
+| 4 → 5 | File identification |
+| 5 → 6 | Searching by file attributes |
+| 6 → 7 | File ownership and groups |
+| 7 → 8 | Text searching |
+| 8 → 9 | Finding unique lines |
+| 9 → 10 | Extracting printable strings |
 
 ---
 
-## Level 0
+## Level 0 — SSH Access
 
-### Level Goal: The goal of this level is for you to log into the game using SSH. The host to which you need to connect is bandit.labs.overthewire.org, on port 2220. The username is bandit0 and the password is bandit0. 
+**Objective:** Connect to the Bandit server using SSH.
 
 ```bash
 ssh bandit0@bandit.labs.overthewire.org -p 2220
 ```
 
-<img width="823" height="779" alt="image" src="https://github.com/user-attachments/assets/f7744525-6354-4721-a1e3-193cceed9db3" />
+<img width="823" height="779" alt="Level 0 SSH connection" src="https://github.com/user-attachments/assets/f7744525-6354-4721-a1e3-193cceed9db3" />
 
-## Level 0 → Level 1
+## Level 0 → 1 — Reading Files
 
-### Level Goal: The password for the next level is stored in a file called readme located in the home directory. Use this password to log into bandit1 using SSH. Whenever you find a password for a level, use SSH (on port 2220) to log into that level and continue the game.
-
-<img width="933" height="286" alt="image" src="https://github.com/user-attachments/assets/9fa75ce7-85a2-4811-b97c-08e61e9c235c" />
-
-**Password**: `6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR` 
-
-## Level 1 → Level 2
-
-### Level Goal: The password for the next level is stored in a file called - located in the home directory
+**Objective:** Find the password in `readme`, located in the home directory.
 
 ```bash
-ssh bandit1@bandit.labs.overthewire.org -p 2220
+cat readme
 ```
 
-<img width="651" height="652" alt="image" src="https://github.com/user-attachments/assets/2a0db8de-cca2-4019-b069-e6852e40b888" />
+<img width="933" height="286" alt="Level 0 to 1 solution" src="https://github.com/user-attachments/assets/9fa75ce7-85a2-4811-b97c-08e61e9c235c" />
 
-next we will use the cmd `cat ./-` to read the file
+**Password:** `6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR`
 
-<img width="394" height="165" alt="image" src="https://github.com/user-attachments/assets/94f1a4b3-3872-4703-99d2-07f0371fe90a" />
+## Level 1 → 2 — Special Filenames
 
-**Password**: `PK8fYLZg2hnHSz83plBL1iEPKdD3QToB` 
+**Objective:** Read a file named `-` in the home directory.
 
-## Level 2 → Level 3
-### Level Goal: The password for the next level is stored in a file called --spaces in this filename-- located in the home directory
+```bash
+cat ./-
+```
+
+The `./` prefix ensures `-` is interpreted as a filename rather than an option.
+
+<img width="651" height="652" alt="Level 1 to 2 investigation" src="https://github.com/user-attachments/assets/2a0db8de-cca2-4019-b069-e6852e40b888" />
+
+**Password:** `PK8fYLZg2hnHSz83plBL1iEPKdD3QToB`
+
+## Level 2 → 3 — Spaces in Filenames
+
+**Objective:** Read a file named `--spaces in this filename--`.
 
 ```bash
 cat ./--spaces\ in\ this\ filename--
 ```
 
-<img width="710" height="250" alt="image" src="https://github.com/user-attachments/assets/a9050c21-5f40-4c6e-bbbe-b57da9808806" />
+The backslash escapes spaces so the shell treats the entire filename as one argument.
 
-**Password**: `7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME`
+<img width="710" height="250" alt="Level 2 to 3 solution" src="https://github.com/user-attachments/assets/a9052c21-5f40-4c6e-bbbe-b57da9808806" />
 
-## Level 3 → Level 4
-### Level Goal: The password for the next level is stored in a hidden file in the inhere directory.
+**Password:** `7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME`
 
-<img width="636" height="296" alt="image" src="https://github.com/user-attachments/assets/d7d50fe2-3e22-4b98-99fa-b60ceade9d19" />
+## Level 3 → 4 — Hidden Files
 
-**Password**: `xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq`
+**Objective:** Find the password in a hidden file inside `inhere`.
 
-## Level 4 → Level 5
-### Level Goal: The password for the next level is stored in the only human-readable file in the inhere directory. 
+```bash
+cd inhere
+ls -la
+```
 
-we will use the `file ./*`
+The `-a` option displays hidden files, including filenames beginning with `.`.
 
-<img width="820" height="401" alt="image" src="https://github.com/user-attachments/assets/98ca3ede-633b-4238-9d68-b73625a7121d" />
+<img width="636" height="296" alt="Level 3 to 4 solution" src="https://github.com/user-attachments/assets/d7d50fe2-3e22-4b98-99fa-b60ceade9d19" />
 
-**Password**: `6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG`
+**Password:** `xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq`
 
-## Level 5 → Level 6
-### Level Goal: The password for the next level is stored in a file somewhere under the inhere directory and has all of the following properties: human-readable, 1033 bytes in size, not executable
+## Level 4 → 5 — File Identification
 
-`find . -type f -size 1033c`
+**Objective:** Find the only human-readable file inside `inhere`.
 
-<img width="1179" height="414" alt="image" src="https://github.com/user-attachments/assets/8bf78f74-8d23-45e3-95eb-14fecca1d95e" />
+```bash
+file ./*
+```
 
-**Password**: `pXa26xhMWaC2SvDotA4r9EgZkulOeSBW`
+The `file` utility identifies the type of each file, allowing the readable text file to be distinguished from the others.
 
-## Level 6 → Level 7
-### Level Goal: The password for the next level is stored somewhere on the server and has all of the following properties: owned by user bandit7, owned by group bandit6, 33 bytes in size
+<img width="820" height="401" alt="Level 4 to 5 solution" src="https://github.com/user-attachments/assets/98ca3ede-633b-4238-9d68-b73625a7121d" />
 
-we will use `find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null`
+**Password:** `6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG`
 
-<img width="772" height="108" alt="image" src="https://github.com/user-attachments/assets/f0b230f3-8f24-4d0d-b72a-06a4b1c74e3b" />
+## Level 5 → 6 — Searching by File Attributes
 
-**Password**: `Bmnnvf82KzQlfxgAI2d1zYbr1u9pr3E3`
+**Objective:** Find a human-readable, non-executable file of exactly 1033 bytes somewhere under `inhere`.
 
-## Level 7 → Level 8
-### Level Goal: The password for the next level is stored in the file data.txt next to the word millionth
+```bash
+find . -type f -size 1033c
+```
 
-`cat data.txt | grep "millionth"`
+- `-type f`: Regular files only.
+- `-size 1033c`: Exactly 1033 bytes.
 
-<img width="485" height="63" alt="image" src="https://github.com/user-attachments/assets/b1cb7bc5-7ba8-4a35-8b6e-819e87de95bc" />
+Use `file` to verify that the matching file is human-readable, and inspect its permissions to confirm it is not executable.
 
-**Password**: `VR1ljMayciFxbnUokuQmJFw6QC9VKtub`
+<img width="1179" height="414" alt="Level 5 to 6 solution" src="https://github.com/user-attachments/assets/8bf78f74-8d23-45e3-95eb-14fecca1d95e" />
 
-## Level 8 → Level 9
-### Level Goal: The password for the next level is stored in the file data.txt and is the only line of text that occurs only once
+**Password:** `pXa26xhMWaC2SvDotA4r9EgZkulOeSBW`
 
-<img width="416" height="77" alt="image" src="https://github.com/user-attachments/assets/09b35ebb-35ba-47fd-93ae-593373b9ebe5" />
+## Level 6 → 7 — File Ownership
 
-`sort data.txt | uniq -u`
+**Objective:** Find a 33-byte file owned by user `bandit7` and group `bandit6`.
 
-**Password**: `EjmOSvuAu7sGAHqHVcBDPirRe9T03kxl`
+```bash
+find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null
+```
 
-## Level 9 → Level 10
-### Level Goal: The password for the next level is stored in the file data.txt in one of the few human-readable strings, preceded by several ‘=’ characters.
+The search starts at the filesystem root and filters files by size, owner, and group. `2>/dev/null` suppresses permission errors.
 
+<img width="772" height="108" alt="Level 6 to 7 solution" src="https://github.com/user-attachments/assets/f0b230f3-8f24-4d0d-b72a-06a4b1c74e3b" />
 
+**Password:** `Bmnnvf82KzQlfxgAI2d1zYbr1u9pr3E3`
 
+## Level 7 → 8 — Searching Text
 
+**Objective:** Find the password in `data.txt`, next to the word `millionth`.
 
+```bash
+grep "millionth" data.txt
+```
 
+`grep` searches the file for lines containing the specified keyword.
 
+<img width="485" height="63" alt="Level 7 to 8 solution" src="https://github.com/user-attachments/assets/b1cb7bc5-7ba8-4a35-8b6e-819e87de95bc" />
 
+**Password:** `VR1ljMayciFxbnUokuQmJFw6QC9VKtub`
 
+## Level 8 → 9 — Finding Unique Lines
 
+**Objective:** Find the only line in `data.txt` that occurs once.
 
+```bash
+sort data.txt | uniq -u
+```
 
+`sort` groups identical lines together, allowing `uniq -u` to display only lines occurring once.
 
+<img width="416" height="77" alt="Level 8 to 9 solution" src="https://github.com/user-attachments/assets/09b35ebb-35ba-47fd-93ae-593373b9ebe5" />
 
+**Password:** `EjmOSvuAu7sGAHqHVcBDPirRe9T03kxl`
 
+## Level 9 → 10 — Extracting Printable Strings
+
+**Objective:** Find a human-readable string in `data.txt`, preceded by several `=` characters.
+
+```bash
+strings data.txt | grep "==="
+```
+
+`strings` extracts printable character sequences, while `grep` filters the results for the specified pattern.
+
+<!-- Add terminal screenshot and password after completing the level. -->
 
