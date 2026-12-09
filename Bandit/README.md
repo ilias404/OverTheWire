@@ -200,7 +200,54 @@ cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 
 **Password:** `GROozWPO8QyN0mGrjUkID0WCYkZiQxrN`
 
+## Level 12 → 13 — Hexdump & Recursive Decompression
 
+**Objective:** Retrieve the password stored in `data.txt`, which contains a hexdump of a repeatedly compressed file.
+
+**1. Prepare the working directory and restore the binary file:**
+
+```bash
+mktemp -d
+cd /tmp/<generated-directory>
+cp ~/data.txt .
+xxd -r data.txt > data
+file data
+```
+
+- `mktemp -d`: Creates a temporary working directory.
+- `cp`: Copies the original file into the workspace.
+- `xxd -r`: Converts the hexdump back into binary data.
+- `file`: Identifies the file format.
+
+**2. Identify and decompress each layer:**
+
+Use `file` after every extraction to determine the next format.
+
+| File format | Commands |
+|---|---|
+| Gzip | `mv data data.gz` then `gzip -d data.gz` |
+| Bzip2 | `mv data data.bz2` then `bzip2 -d data.bz2` |
+| Tar | `tar -xf data.tar` |
+
+If the extracted file has a `.bin` extension, identify it with `file` before choosing the next command. Rename it when necessary to match the decompression tool's expected extension.
+
+**Useful commands:**
+
+```bash
+ls -l                 # List files
+file <filename>       # Identify file format
+mv oldname newname    # Rename a file
+gzip -d file.gz       # Decompress gzip
+bzip2 -d file.bz2     # Decompress bzip2
+tar -xf file.tar      # Extract tar archive
+cat <filename>        # Display readable contents
+```
+
+Repeat the process until you reach a readable text file containing the password.
+
+<img width="621" height="1031" alt="image" src="https://github.com/user-attachments/assets/8131e395-27f0-42a7-9019-d5bf44240ee4" />
+
+**Password:** `qQYQiHOBPR8zR61qxYqX45quvihF2uzk`
 
 
 
