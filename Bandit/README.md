@@ -20,6 +20,22 @@ ssh bandit0@bandit.labs.overthewire.org -p 2220
 
 <img width="823" height="779" alt="image" src="https://github.com/user-attachments/assets/f7744525-6354-4721-a1e3-193cceed9db3" />
 
+## Level 0 → Level 1
+
+### Level Goal: The password for the next level is stored in a file called readme located in the home directory. Use this password to log into bandit1 using SSH. Whenever you find a password for a level, use SSH (on port 2220) to log into that level and continue the game.
+
+<img width="933" height="286" alt="image" src="https://github.com/user-attachments/assets/9fa75ce7-85a2-4811-b97c-08e61e9c235c" />
+
+## Level 1 → Level 2
+
+### Level Goal: The password for the next level is stored in a file called - located in the home directory
+
+
+
+
+
+
+
 
 
 
