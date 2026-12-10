@@ -727,6 +727,54 @@ In `vi`, execute:
 
 This launches Bash and provides an interactive shell as `bandit26`.
 
+
 <img width="514" height="130" alt="image" src="https://github.com/user-attachments/assets/330fe185-6f0b-446c-a99b-516512002d53" />
 
 **Password:** `jHdv2ELQhT22BkprMNDjybZDAkw1zeBJ`
+
+## Level 26 → 27 — Setuid Binary
+
+**Objective:** Retrieve the password for `bandit27` using a Setuid executable owned by `bandit27`.
+
+**Inspecting available files:**
+
+```bash
+ls
+```
+
+The directory contains the `bandit27-do` executable.
+
+**Running the executable:**
+
+```bash
+./bandit27-do
+```
+
+Running it without arguments displays its usage information.
+
+**Reading the password:**
+
+```bash
+./bandit27-do cat /etc/bandit_pass/bandit27
+```
+
+- `./bandit27-do`: Executes the Setuid binary.
+- `cat`: Reads the specified file.
+- `/etc/bandit_pass/bandit27`: Contains the next level's password.
+
+The binary executes the supplied command with `bandit27` privileges, allowing access to the password file.
+
+<img width="575" height="184" alt="image" src="https://github.com/user-attachments/assets/07cd08fa-0bdd-4a82-ad54-c8c9a3632f2c" />
+
+**Password:** `STJLJBRRphMxKB392CT4iOr5CbzPU9ER`
+
+
+
+
+
+
+
+
+
+
+
