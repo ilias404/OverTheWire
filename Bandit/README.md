@@ -1,22 +1,7 @@
 # OverTheWire: Bandit
 
-A practical walkthrough of [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), documenting Linux challenges through command-line investigations and solutions.
+My walkthrough of [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), documenting the commands I use and how I solve each Linux challenge.
 
-## Progress
-
-| Levels | Topics |
-|---|---|
-| 0 | SSH connection |
-| 0 → 1 | Reading files |
-| 1 → 2 | Special filenames |
-| 2 → 3 | Spaces in filenames |
-| 3 → 4 | Hidden files |
-| 4 → 5 | File identification |
-| 5 → 6 | Searching by file attributes |
-| 6 → 7 | File ownership and groups |
-| 7 → 8 | Text searching |
-| 8 → 9 | Finding unique lines |
-| 9 → 10 | Extracting printable strings |
 
 ---
 
@@ -50,7 +35,7 @@ cat readme
 cat ./-
 ```
 
-The `./` prefix ensures `-` is interpreted as a filename rather than an option.
+Since the filename is `-`, we add `./` so `cat` treats it as a filename instead of an option.
 
 <img width="394" height="165" alt="image" src="https://github.com/user-attachments/assets/94f1a4b3-3872-4703-99d2-07f0371fe90a" />
 
@@ -64,7 +49,7 @@ The `./` prefix ensures `-` is interpreted as a filename rather than an option.
 cat ./--spaces\ in\ this\ filename--
 ```
 
-The backslash escapes spaces so the shell treats the entire filename as one argument.
+The backslashes escape the spaces, allowing the shell to interpret the whole name as a single filename.
 
 <img width="710" height="250" alt="image" src="https://github.com/user-attachments/assets/a9050c21-5f40-4c6e-bbbe-b57da9808806" />
 
@@ -79,7 +64,7 @@ cd inhere
 ls -la
 ```
 
-The `-a` option displays hidden files, including filenames beginning with `.`.
+The `-a` option also displays hidden files, whose names start with a `.`.
 
 <img width="636" height="296" alt="Level 3 to 4 solution" src="https://github.com/user-attachments/assets/d7d50fe2-3e22-4b98-99fa-b60ceade9d19" />
 
@@ -93,7 +78,7 @@ The `-a` option displays hidden files, including filenames beginning with `.`.
 file ./*
 ```
 
-The `file` utility identifies the type of each file, allowing the readable text file to be distinguished from the others.
+We use `file` to check the type of each file and identify the one that contains readable text.
 
 <img width="820" height="401" alt="Level 4 to 5 solution" src="https://github.com/user-attachments/assets/98ca3ede-633b-4238-9d68-b73625a7121d" />
 
@@ -124,7 +109,7 @@ Use `file` to verify that the matching file is human-readable, and inspect its p
 find / -type f -size 33c -user bandit7 -group bandit6 2>/dev/null
 ```
 
-The search starts at the filesystem root and filters files by size, owner, and group. `2>/dev/null` suppresses permission errors.
+We search from the filesystem root and filter by file size, owner and group. The `2>/dev/null` part hides permission errors.
 
 <img width="772" height="108" alt="Level 6 to 7 solution" src="https://github.com/user-attachments/assets/f0b230f3-8f24-4d0d-b72a-06a4b1c74e3b" />
 
@@ -138,7 +123,7 @@ The search starts at the filesystem root and filters files by size, owner, and g
 grep "millionth" data.txt
 ```
 
-`grep` searches the file for lines containing the specified keyword.
+`grep` searches `data.txt` and displays the line containing the word `millionth`.
 
 <img width="485" height="63" alt="Level 7 to 8 solution" src="https://github.com/user-attachments/assets/b1cb7bc5-7ba8-4a35-8b6e-819e87de95bc" />
 
@@ -152,7 +137,7 @@ grep "millionth" data.txt
 sort data.txt | uniq -u
 ```
 
-`sort` groups identical lines together, allowing `uniq -u` to display only lines occurring once.
+First, `sort` puts identical lines together. Then `uniq -u` displays only the lines that appear once.
 
 <img width="416" height="77" alt="Level 8 to 9 solution" src="https://github.com/user-attachments/assets/09b35ebb-35ba-47fd-93ae-593373b9ebe5" />
 
@@ -166,7 +151,7 @@ sort data.txt | uniq -u
 strings data.txt | grep "="
 ```
 
-`strings` extracts printable character sequences, while `grep` filters the results for the specified pattern.
+`strings` extracts readable text from the file, and `grep` filters the output for lines containing `=`.
 
 <img width="453" height="369" alt="image" src="https://github.com/user-attachments/assets/d1862d53-b7d5-41db-910f-3f65eccf35e9" />
 
@@ -180,7 +165,7 @@ strings data.txt | grep "="
 base64 -d data.txt
 ```
 
-The `base64` utility decodes the file using the `-d` option, converting the encoded content back into readable text.
+We use `base64 -d` to decode the contents of `data.txt` and display the result as readable text.
 
 <img width="472" height="143" alt="image" src="https://github.com/user-attachments/assets/91bd6fa0-e15d-4aa6-a879-ecb7b454c524" />
 
@@ -194,7 +179,7 @@ The `base64` utility decodes the file using the `-d` option, converting the enco
 cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 ```
 
-`cat` displays the file contents and pipes them to `tr`, which rotates each letter by 13 positions to reverse the ROT13 transformation.
+`cat` displays the file and pipes its contents to `tr`. The `tr` command rotates each letter by 13 positions, reversing the ROT13 transformation.
 
 <img width="606" height="194" alt="image" src="https://github.com/user-attachments/assets/7c9206fc-f453-43c2-bcca-f2562d0a911d" />
 
@@ -419,7 +404,7 @@ diff passwords.old passwords.new
 ssh bandit18@bandit.labs.overthewire.org -p 2220 cat readme
 ```
 
-Instead of opening an interactive shell, SSH executes `cat readme` directly on the remote machine and displays its contents.
+Instead of opening the restricted interactive shell, SSH runs `cat readme` directly on the remote machine and prints the file contents.
 
 <img width="799" height="322" alt="image" src="https://github.com/user-attachments/assets/6824d06f-7ac1-4920-a741-514e51314d7f" />
 
@@ -435,7 +420,7 @@ Instead of opening an interactive shell, SSH executes `cat readme` directly on t
 ./bandit20-do
 ```
 
-Running the binary without arguments displays its usage instructions. It allows commands to be executed with the privileges of its owner (`bandit20`).
+First, we run the binary without arguments to see how to use it. The binary lets us execute commands with its owner's (`bandit20`) privileges.
 
 **Reading the next level's password:**
 
@@ -443,7 +428,7 @@ Running the binary without arguments displays its usage instructions. It allows 
 ./bandit20-do cat /etc/bandit_pass/bandit20
 ```
 
-The binary executes `cat` with `bandit20` privileges, allowing access to the otherwise restricted password file.
+Here, `bandit20-do` runs `cat` with `bandit20` privileges, so we can read the password file.
 
 <img width="618" height="302" alt="image" src="https://github.com/user-attachments/assets/1e56f4ab-cbb3-420d-8450-05b743a4a9ab" />
 
@@ -460,7 +445,7 @@ The binary executes `cat` with `bandit20` privileges, allowing access to the oth
 nc -lvnp 7272
 ```
 
-This starts a Netcat listener on port `7272`, waiting for an incoming connection.
+This starts a Netcat listener on port `7272` and waits for the other connection.
 
 **Connecting with the setuid binary:**
 
@@ -470,9 +455,9 @@ Open another SSH session as `bandit20` and run:
 ./suconnect 7272
 ```
 
-The binary connects to `localhost:7272` and waits for a line of text. Submit the current `bandit20` password in the Netcat listener.
+The binary connects to `localhost:7272` and waits for input. We submit the current `bandit20` password through the Netcat listener.
 
-If the password is correct, the binary sends the password for `bandit21` through the connection.
+If the password is correct, the service sends us the password for `bandit21` through the same connection.
 
 <img width="428" height="167" alt="image" src="https://github.com/user-attachments/assets/dfe9fb39-dc53-497f-b56e-85164f6ea4e1" />
 
@@ -493,7 +478,7 @@ cd /etc/cron.d/
 ls
 ```
 
-The `/etc/cron.d/` directory contains system-wide cron job configurations.
+The `/etc/cron.d/` directory contains the system-wide cron job configuration files.
 
 **Reading the Bandit cron job:**
 
@@ -501,7 +486,7 @@ The `/etc/cron.d/` directory contains system-wide cron job configurations.
 cat cronjob_bandit22
 ```
 
-The configuration reveals that `/usr/bin/cronjob_bandit22.sh` runs as `bandit22` every minute.
+The configuration shows that `/usr/bin/cronjob_bandit22.sh` runs as `bandit22` every minute.
 
 **Inspecting the scheduled script:**
 
@@ -509,7 +494,7 @@ The configuration reveals that `/usr/bin/cronjob_bandit22.sh` runs as `bandit22`
 cat /usr/bin/cronjob_bandit22.sh
 ```
 
-The script contains the logic executed by cron. Investigating it reveals how the next level's password is made accessible.
+Next, we inspect the script to understand what cron executes and where it makes the password available.
 
 <img width="664" height="337" alt="image" src="https://github.com/user-attachments/assets/663b5060-d4fc-4057-9d21-f04c588a76e0" />
 
@@ -528,7 +513,7 @@ ls
 cat cronjob_bandit23
 ```
 
-The configuration identifies the script executed periodically by cron.
+The configuration tells us which script cron executes periodically.
 
 **Inspecting the scheduled script:**
 
@@ -536,7 +521,7 @@ The configuration identifies the script executed periodically by cron.
 cat /usr/bin/cronjob_bandit23.sh
 ```
 
-The script contains the logic used to generate a temporary filename and copy the password into it.
+We inspect the script to understand how it generates a temporary filename and copies the password into that file.
 
 **Calculating the temporary filename:**
 
@@ -554,7 +539,7 @@ echo I am user bandit23 | md5sum | cut -d ' ' -f 1
 cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 ```
 
-The temporary file contains the password for the next level.
+The password is now stored in this temporary file, so we can read it with `cat`.
 
 <img width="634" height="452" alt="image" src="https://github.com/user-attachments/assets/5c4ee63c-7582-436c-96ff-8080fde0da36" />
 
@@ -577,7 +562,7 @@ cat cronjob_bandit24
 cat /usr/bin/cronjob_bandit24.sh
 ```
 
-The script runs as `bandit24` every minute. It checks the ownership of files in `/var/spool/bandit24/foo`, executes regular files owned by `bandit23`, and deletes them afterward.
+The script runs as `bandit24` every minute. It checks the files in `/var/spool/bandit24/foo`, executes regular files owned by `bandit23`, and deletes them afterward.
 
 **Creating a custom script:**
 
@@ -587,9 +572,9 @@ The script runs as `bandit24` every minute. It checks the ownership of files in 
 echo "$(cat /etc/bandit_pass/bandit24)" > /tmp/password.txt
 ```
 
-The script reads the `bandit24` password and writes it to `/tmp/password.txt`.
+Our script reads the `bandit24` password and saves it to `/tmp/password.txt`.
 
-After placing the script in `/var/spool/bandit24/foo/`, make it executable and wait for cron to run it.
+We place the script in `/var/spool/bandit24/foo/`, make it executable, and wait for cron to run it.
 
 **Retrieving the password:**
 
@@ -613,7 +598,7 @@ cat /tmp/password.txt
 nc localhost 30002
 ```
 
-The service requires the current `bandit24` password and a 4-digit PIN, separated by a space.
+The service asks us to enter the current `bandit24` password followed by a 4-digit PIN, with a space between them.
 
 **Creating the Python brute-forcer:**
 
@@ -639,7 +624,7 @@ with socket.create_connection((HOST, PORT)) as s:
             break
 ```
 
-The script tests all 10,000 possible PINs (`0000`–`9999`) over a single TCP connection.
+The script tries all 10,000 possible PINs (`0000`–`9999`) using a single TCP connection.
 
 **Executing the script:**
 
@@ -647,7 +632,7 @@ The script tests all 10,000 possible PINs (`0000`–`9999`) over a single TCP co
 python3 bruteforcer.py
 ```
 
-The correct PIN was `1141`, and the service returned the next level's password.
+The correct PIN turned out to be `1141`, and the service returned the password for `bandit25`.
 
 <img width="1407" height="822" alt="image" src="https://github.com/user-attachments/assets/0a32f670-4333-4ce4-bca8-1cf73c1fafcc" />
 
@@ -680,7 +665,7 @@ cat /etc/passwd | grep "bandit26"
 <img width="697" height="78" alt="image" src="https://github.com/user-attachments/assets/099ae6ae-8e6e-443c-8dbb-2761957fc1f7" />
 
 
-The output reveals that `bandit26` uses `/usr/bin/showtext` instead of `/bin/bash`.
+From the output, we can see that `bandit26` uses `/usr/bin/showtext` instead of the usual `/bin/bash`.
 
 **Inspecting the shell script:**
 
@@ -691,7 +676,7 @@ cat /usr/bin/showtext
 <img width="381" height="170" alt="image" src="https://github.com/user-attachments/assets/baf1598a-9b66-4229-9004-cef349757355" />
 
 
-The script sets the terminal type and executes `more` to display `~/text.txt`.
+The script sets the terminal type, then runs `more` to display the contents of `~/text.txt`.
 
 ```bash
 #!/bin/sh
@@ -708,7 +693,7 @@ exit 0
 ssh -i ./bandit26.sshkey bandit26@localhost -p 2220
 ```
 
-Before connecting, resize the terminal window so that the displayed text does not fit on the screen. This keeps `more` open in interactive mode.
+Before connecting, we make the terminal window small enough that the text does not fit on the screen. This keeps `more` open so we can interact with it.
 
 <img width="865" height="156" alt="image" src="https://github.com/user-attachments/assets/ab31616b-78c7-42c8-a2a7-d487ca9f5b2d" />
 <img width="603" height="160" alt="image" src="https://github.com/user-attachments/assets/673802a4-ff44-45af-af22-e354401647f4" />
@@ -725,7 +710,7 @@ In `vi`, execute:
 :shell
 ```
 
-This launches Bash and provides an interactive shell as `bandit26`.
+This launches Bash and gives us an interactive shell as `bandit26`.
 
 
 <img width="514" height="130" alt="image" src="https://github.com/user-attachments/assets/330fe185-6f0b-446c-a99b-516512002d53" />
@@ -750,7 +735,7 @@ The directory contains the `bandit27-do` executable.
 ./bandit27-do
 ```
 
-Running it without arguments displays its usage information.
+Running it without arguments displays the usage information.
 
 **Reading the password:**
 
@@ -762,7 +747,7 @@ Running it without arguments displays its usage information.
 - `cat`: Reads the specified file.
 - `/etc/bandit_pass/bandit27`: Contains the next level's password.
 
-The binary executes the supplied command with `bandit27` privileges, allowing access to the password file.
+The binary runs the command we provide with `bandit27` privileges, which allows us to read the password file.
 
 <img width="575" height="184" alt="image" src="https://github.com/user-attachments/assets/07cd08fa-0bdd-4a82-ad54-c8c9a3632f2c" />
 
@@ -778,7 +763,7 @@ The binary executes the supplied command with `bandit27` privileges, allowing ac
 git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
 ```
 
-The command clones the remote repository to the local machine. Authenticate using the `bandit27` password when prompted.
+This clones the remote repository to our local machine. When prompted, we enter the same password used for `bandit27`.
 
 <img width="1017" height="375" alt="image" src="https://github.com/user-attachments/assets/4bc1ecb7-ef09-41c1-af3d-c3e7dccaebd4" />
 
@@ -795,7 +780,7 @@ ls
 cat README
 ```
 
-The README file contains the password for the next level.
+The README contains the password for the next level.
 
 <img width="642" height="159" alt="image" src="https://github.com/user-attachments/assets/445ac8c0-2261-4f78-849b-5f6fa74f1d3e" />
 
@@ -826,7 +811,7 @@ However, the password appears to be hidden:
 
 <img width="469" height="171" alt="Hidden password in README" src="https://github.com/user-attachments/assets/a0e4d044-a44e-423a-a3d4-3da065219fbe" />
 
-To investigate, we use `git log` to view the commit history. One commit catches our attention: `add missing data`.
+To investigate further, we use `git log` to view the commit history. One commit catches our attention: `add missing data`.
 
 ```bash
 git log
@@ -834,14 +819,14 @@ git log
 
 <img width="843" height="349" alt="Git commit history" src="https://github.com/user-attachments/assets/3b4b38b8-09bf-46c1-8d39-439b4d98951a" />
 
-We can inspect the README as it existed in that earlier commit using `git checkout` followed by the commit ID.
+We can go back to that version of the README by using `git checkout` followed by the commit ID.
 
 ```bash
 git checkout df10da19c2625f7c59e071e16030bd587d8c409d
 cat README.md
 ```
 
-This allows us to view the previous version of the file, where the password is still visible.
+Now we can read the previous version of the file, where the password is still visible.
 
 <img width="838" height="542" alt="Previous README version" src="https://github.com/user-attachments/assets/6b2156b3-b718-4372-a7ee-d0c82b980579" />
 
