@@ -654,3 +654,79 @@ The correct PIN was `1141`, and the service returned the next level's password.
 **Password:** `SoHfqMOEqIX2IYKVciZxvgpR9a2Djx4P`
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Level 25 → 26 — SSH & Shell Escape
+
+**Objective:** Break out of the restricted login shell used by `bandit26` and retrieve the next level's password.
+
+**Identifying the login shell:**
+
+```bash
+cat /etc/passwd | grep "bandit26"
+```
+
+<img width="697" height="78" alt="image" src="https://github.com/user-attachments/assets/099ae6ae-8e6e-443c-8dbb-2761957fc1f7" />
+
+
+The output reveals that `bandit26` uses `/usr/bin/showtext` instead of `/bin/bash`.
+
+**Inspecting the shell script:**
+
+```bash
+cat /usr/bin/showtext
+```
+
+<img width="381" height="170" alt="image" src="https://github.com/user-attachments/assets/baf1598a-9b66-4229-9004-cef349757355" />
+
+
+The script sets the terminal type and executes `more` to display `~/text.txt`.
+
+```bash
+#!/bin/sh
+
+export TERM=linux
+
+exec more ~/text.txt
+exit 0
+```
+
+**Connecting using the SSH private key:**
+
+```bash
+ssh -i ./bandit26.sshkey bandit26@localhost -p 2220
+```
+
+Before connecting, resize the terminal window so that the displayed text does not fit on the screen. This keeps `more` open in interactive mode.
+
+<img width="865" height="156" alt="image" src="https://github.com/user-attachments/assets/ab31616b-78c7-42c8-a2a7-d487ca9f5b2d" />
+<img width="603" height="160" alt="image" src="https://github.com/user-attachments/assets/673802a4-ff44-45af-af22-e354401647f4" />
+
+
+**Escaping the restricted shell:**
+
+Press `v` inside `more` to open the text in `vi`.
+
+In `vi`, execute:
+
+```vim
+:set shell=/bin/bash
+:shell
+```
+
+This launches Bash and provides an interactive shell as `bandit26`.
+
+<img width="514" height="130" alt="image" src="https://github.com/user-attachments/assets/330fe185-6f0b-446c-a99b-516512002d53" />
+
+**Password:** `jHdv2ELQhT22BkprMNDjybZDAkw1zeBJ`
