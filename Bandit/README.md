@@ -837,7 +837,7 @@ git log
 We can inspect the README as it existed in that earlier commit using `git checkout` followed by the commit ID.
 
 ```bash
-git checkout <commit_id>
+git checkout df10da19c2625f7c59e071e16030bd587d8c409d
 cat README.md
 ```
 
