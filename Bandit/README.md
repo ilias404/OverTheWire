@@ -768,11 +768,38 @@ The binary executes the supplied command with `bandit27` privileges, allowing ac
 
 **Password:** `STJLJBRRphMxKB392CT4iOr5CbzPU9ER`
 
+## Level 27 → 28 — Git Repository
 
+**Objective:** Clone a remote Git repository and retrieve the password for `bandit28`.
 
+**Cloning the repository:**
 
+```bash
+git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
+```
 
+The command clones the remote repository to the local machine. Authenticate using the `bandit27` password when prompted.
 
+<img width="1017" height="375" alt="image" src="https://github.com/user-attachments/assets/4bc1ecb7-ef09-41c1-af3d-c3e7dccaebd4" />
+
+**Inspecting the repository:**
+
+```bash
+cd repo
+ls
+```
+
+**Reading the README:**
+
+```bash
+cat README
+```
+
+The README file contains the password for the next level.
+
+<img width="642" height="159" alt="image" src="https://github.com/user-attachments/assets/445ac8c0-2261-4f78-849b-5f6fa74f1d3e" />
+
+**Password:** `y8Yd2ssKcpHpud7UvOSOxwamRMzIGIeQ`
 
 
 
