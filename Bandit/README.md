@@ -805,3 +805,46 @@ The README file contains the password for the next level.
 
 
 
+# Bandit Level 28 → Level 29
+
+Let's clone the repository first.
+
+```bash
+git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
+```
+
+<img width="1083" height="388" alt="Repository cloning" src="https://github.com/user-attachments/assets/8bb6b225-737d-4bc6-a8f6-3f8842c97da0" />
+
+After cloning the repository, we navigate into it and read the `README.md` file.
+
+```bash
+cd repo
+cat README.md
+```
+
+However, the password appears to be hidden:
+
+<img width="469" height="171" alt="Hidden password in README" src="https://github.com/user-attachments/assets/a0e4d044-a44e-423a-a3d4-3da065219fbe" />
+
+To investigate, we use `git log` to view the commit history. One commit catches our attention: `add missing data`.
+
+```bash
+git log
+```
+
+<img width="843" height="349" alt="Git commit history" src="https://github.com/user-attachments/assets/3b4b38b8-09bf-46c1-8d39-439b4d98951a" />
+
+We can inspect the README as it existed in that earlier commit using `git checkout` followed by the commit ID.
+
+```bash
+git checkout <commit_id>
+cat README.md
+```
+
+This allows us to view the previous version of the file, where the password is still visible.
+
+<img width="838" height="542" alt="Previous README version" src="https://github.com/user-attachments/assets/6b2156b3-b718-4372-a7ee-d0c82b980579" />
+
+**Password:** `Em7eGtqaMySwNFjCpwzzHhLhospOcdt0`
+
+
