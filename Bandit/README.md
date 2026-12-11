@@ -787,9 +787,6 @@ The README contains the password for the next level.
 **Password:** `y8Yd2ssKcpHpud7UvOSOxwamRMzIGIeQ`
 
 
-
-
-
 # Bandit Level 28 → Level 29
 
 Let's clone the repository first.
@@ -832,4 +829,35 @@ Now we can read the previous version of the file, where the password is still vi
 
 **Password:** `Em7eGtqaMySwNFjCpwzzHhLhospOcdt0`
 
+
+# Bandit Level 29 → Level 30
+
+After cloning the repository, we try to read the `README.md` file.
+
+```bash
+git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
+cd repo
+cat README.md
+```
+
+<img width="485" height="169" alt="README says no passwords in production" src="https://github.com/user-attachments/assets/a715b26f-379e-4efc-8b16-984af0e0f576" />
+
+It says there are no passwords in production. Luckily, we can use `git branch -a` to list all available branches, including remote ones.
+
+```bash
+git branch -a
+```
+
+<img width="489" height="132" alt="Available Git branches" src="https://github.com/user-attachments/assets/458a52a5-2e43-45ed-8da8-6655367dab89" />
+
+We can see a `dev` branch, so let's switch to it and check the README again.
+
+```bash
+git switch dev
+cat README.md
+```
+
+<img width="501" height="309" alt="image" src="https://github.com/user-attachments/assets/7cbde13c-09ad-4d4f-bc2c-68704bf004d0" />
+
+**Password:** `jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX`
 
