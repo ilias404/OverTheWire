@@ -862,7 +862,7 @@ cat README.md
 **Password:** `jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX`
 
 
-# Bandit Level 29 → Level 30
+# Bandit Level 30 → Level 31
 
 After cloning the repo and trying to read the `README.md` file, we get the following:
 
