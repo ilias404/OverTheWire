@@ -872,7 +872,7 @@ Funny. Let's enumerate the `.git` directory and see if we can find anything inte
 
 ```bash
 cd .git
-ls -la
+ls
 cat packed-refs
 ```
 
