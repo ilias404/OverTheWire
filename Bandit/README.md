@@ -861,3 +861,30 @@ cat README.md
 
 **Password:** `jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX`
 
+
+# Bandit Level 29 → Level 30
+
+After cloning the repo and trying to read the `README.md` file, we get the following:
+
+<img width="487" height="122" alt="README output" src="https://github.com/user-attachments/assets/4541ed28-bbe5-4ccb-a399-5f42cded3ee7" />
+
+Funny. Let's enumerate the `.git` directory and see if we can find anything interesting.
+
+```bash
+cd .git
+ls -la
+cat packed-refs
+```
+
+<img width="736" height="189" alt="Git directory and packed refs" src="https://github.com/user-attachments/assets/633b0ac9-73f3-450b-a636-976b427f3a92" />
+
+We find an interesting Git tag called `secret` under `refs/tags/`. Let's try displaying it using `git show`.
+
+```bash
+git show secret
+```
+
+<img width="542" height="64" alt="Secret tag output" src="https://github.com/user-attachments/assets/7e68fcb7-cb4c-4347-be93-3373eb32460d" />
+
+**Password:** `82NkymblpGBYmIXG6ZQ8YldBYstHpfUf`
+
