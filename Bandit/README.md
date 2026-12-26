@@ -44,8 +44,6 @@ My walkthrough of [OverTheWire Bandit](https://overthewire.org/wargames/bandit/)
 
 ---
 
----
-
 ## Level 0 — SSH Access
 
 **Objective:** Connect to the Bandit server using SSH.
@@ -55,7 +53,6 @@ ssh bandit0@bandit.labs.overthewire.org -p 2220
 ```
 
 <img width="823" height="779" alt="Level 0 SSH connection" src="https://github.com/user-attachments/assets/f7744525-6354-4721-a1e3-193cceed9db3" />
-
 
 [⬆ Back to index](#level-index)
 
@@ -71,6 +68,8 @@ cat readme
 
 **Password:** `6y2kwnwK6grgvwvpvLaa2T1cpFEKOhNR`
 
+[⬆ Back to index](#level-index)
+
 ## Level 1 → 2 — Special Filenames
 
 **Objective:** Read a file named `-` in the home directory.
@@ -85,6 +84,8 @@ Since the filename is `-`, we add `./` so `cat` treats it as a filename instead 
 
 **Password:** `PK8fYLZg2hnHSz83plBL1iEPKdD3QToB`
 
+[⬆ Back to index](#level-index)
+
 ## Level 2 → 3 — Spaces in Filenames
 
 **Objective:** Read a file named `--spaces in this filename--`.
@@ -98,6 +99,8 @@ The backslashes escape the spaces, allowing the shell to interpret the whole nam
 <img width="710" height="250" alt="image" src="https://github.com/user-attachments/assets/a9050c21-5f40-4c6e-bbbe-b57da9808806" />
 
 **Password:** `7ZZ2LFrykP2zEyvBl4m3clcL7tGYJPME`
+
+[⬆ Back to index](#level-index)
 
 ## Level 3 → 4 — Hidden Files
 
@@ -114,6 +117,8 @@ The `-a` option also displays hidden files, whose names start with a `.`.
 
 **Password:** `xzTXq1rDJQVVAzdv5cHq1TQytTWufAMq`
 
+[⬆ Back to index](#level-index)
+
 ## Level 4 → 5 — File Identification
 
 **Objective:** Find the only human-readable file inside `inhere`.
@@ -127,6 +132,8 @@ We use `file` to check the type of each file and identify the one that contains 
 <img width="820" height="401" alt="Level 4 to 5 solution" src="https://github.com/user-attachments/assets/98ca3ede-633b-4238-9d68-b73625a7121d" />
 
 **Password:** `6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG`
+
+[⬆ Back to index](#level-index)
 
 ## Level 5 → 6 — Searching by File Attributes
 
@@ -145,6 +152,8 @@ Use `file` to verify that the matching file is human-readable, and inspect its p
 
 **Password:** `pXa26xhMWaC2SvDotA4r9EgZkulOeSBW`
 
+[⬆ Back to index](#level-index)
+
 ## Level 6 → 7 — File Ownership
 
 **Objective:** Find a 33-byte file owned by user `bandit7` and group `bandit6`.
@@ -158,6 +167,8 @@ We search from the filesystem root and filter by file size, owner and group. The
 <img width="772" height="108" alt="Level 6 to 7 solution" src="https://github.com/user-attachments/assets/f0b230f3-8f24-4d0d-b72a-06a4b1c74e3b" />
 
 **Password:** `Bmnnvf82KzQlfxgAI2d1zYbr1u9pr3E3`
+
+[⬆ Back to index](#level-index)
 
 ## Level 7 → 8 — Searching Text
 
@@ -173,6 +184,8 @@ grep "millionth" data.txt
 
 **Password:** `VR1ljMayciFxbnUokuQmJFw6QC9VKtub`
 
+[⬆ Back to index](#level-index)
+
 ## Level 8 → 9 — Finding Unique Lines
 
 **Objective:** Find the only line in `data.txt` that occurs once.
@@ -186,6 +199,8 @@ First, `sort` puts identical lines together. Then `uniq -u` displays only the li
 <img width="416" height="77" alt="Level 8 to 9 solution" src="https://github.com/user-attachments/assets/09b35ebb-35ba-47fd-93ae-593373b9ebe5" />
 
 **Password:** `EjmOSvuAu7sGAHqHVcBDPirRe9T03kxl`
+
+[⬆ Back to index](#level-index)
 
 ## Level 9 → 10 — Extracting Printable Strings
 
@@ -201,6 +216,8 @@ strings data.txt | grep "="
 
 **Password:** `B0s2khmbT9u0geKuOoVGW3JZKhndE3BG`
 
+[⬆ Back to index](#level-index)
+
 ## Level 10 → 11 — Base64 Decoding
 
 **Objective:** Retrieve the password stored in `data.txt`, which contains Base64-encoded data.
@@ -215,6 +232,8 @@ We use `base64 -d` to decode the contents of `data.txt` and display the result a
 
 **Password:** `pYfOY6HwUsDj5rL9UvyhU7MCmv8vN5Ro`
 
+[⬆ Back to index](#level-index)
+
 ## Level 11 → 12 — ROT13
 
 **Objective:** Retrieve the password stored in `data.txt`, where all lowercase and uppercase letters have been rotated by 13 positions.
@@ -228,6 +247,8 @@ cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 <img width="606" height="194" alt="image" src="https://github.com/user-attachments/assets/7c9206fc-f453-43c2-bcca-f2562d0a911d" />
 
 **Password:** `GROozWPO8QyN0mGrjUkID0WCYkZiQxrN`
+
+[⬆ Back to index](#level-index)
 
 ## Level 12 → 13 — Hexdump & Recursive Decompression
 
@@ -278,6 +299,7 @@ Repeat the process until you reach a readable text file containing the password.
 
 **Password:** `qQYQiHOBPR8zR61qxYqX45quvihF2uzk`
 
+[⬆ Back to index](#level-index)
 
 ## Level 13 → 14 — SSH Private Key Authentication
 
@@ -329,6 +351,7 @@ cat /etc/bandit_pass/bandit14
 
 **Password:** `aaWecNkG4FhxJQxz07uiwzVP6bJiYS65`
 
+[⬆ Back to index](#level-index)
 
 ## Level 14 → 15 — Nmap & Netcat
 
@@ -366,6 +389,8 @@ The service validates the submitted password and returns the next level's passwo
 
 **Password:** `pbLYuZtTg4MgaqfJx8jbA9gKKGqM68A7`
 
+[⬆ Back to index](#level-index)
+
 ## Level 15 → 16 — SSL/TLS with OpenSSL
 
 **Objective:** Retrieve the password for `bandit16` by submitting the current `bandit15` password to localhost port `30001` over an SSL/TLS connection.
@@ -390,6 +415,8 @@ Once connected, submit the current `bandit15` password. The service validates it
 <img width="323" height="141" alt="image" src="https://github.com/user-attachments/assets/ca2f322a-6185-4fb9-b3dd-5b50dc9fd095" />
 
 **Password:** `kS0Hf0u5HiXFwKMKFqXvPdOTNGGa0X8V`
+
+[⬆ Back to index](#level-index)
 
 ## Level 16 → 17 — Nmap & SSL/TLS
 
@@ -438,6 +465,8 @@ diff passwords.old passwords.new
 
 **Password:** `OQxXZjELndr90zuhOTDYBEomI0SZITXI`
 
+[⬆ Back to index](#level-index)
+
 ## Level 18 → 19 — Bypassing the Login Shell
 
 **Objective:** Retrieve the password for `bandit19` from the `readme` file despite the modified `.bashrc` automatically logging you out.
@@ -453,6 +482,8 @@ Instead of opening the restricted interactive shell, SSH runs `cat readme` direc
 <img width="799" height="322" alt="image" src="https://github.com/user-attachments/assets/6824d06f-7ac1-4920-a741-514e51314d7f" />
 
 **Password:** `KpsOfPkcP7i1FlIExk2QEjyt6dw8dxZI`
+
+[⬆ Back to index](#level-index)
 
 ## Level 19 → 20 — Setuid Binary
 
@@ -477,6 +508,8 @@ Here, `bandit20-do` runs `cat` with `bandit20` privileges, so we can read the pa
 <img width="618" height="302" alt="image" src="https://github.com/user-attachments/assets/1e56f4ab-cbb3-420d-8450-05b743a4a9ab" />
 
 **Password:** `4pIjcunZ0fK2vmp3IwfG8Vf7VhxD6pOA`
+
+[⬆ Back to index](#level-index)
 
 
 ## Level 20 → 21 — Setuid & Netcat
@@ -509,7 +542,7 @@ If the password is correct, the service sends us the password for `bandit21` thr
 
 **Password:** `bW9kBv5WC3P4yoDyf12LSdGuNz5ka6hY`
 
-
+[⬆ Back to index](#level-index)
 
 ## Level 21 → 22 — Cron Jobs
 
@@ -544,6 +577,7 @@ Next, we inspect the script to understand what cron executes and where it makes 
 
 **Password:** `RYVux2rHEm9tiXHmLFzuR7Vhx6AZQMEz`
 
+[⬆ Back to index](#level-index)
 
 ## Level 22 → 23 — Cron Jobs & MD5 Hashing
 
@@ -589,6 +623,8 @@ The password is now stored in this temporary file, so we can read it with `cat`.
 
 **Password:** `gKXDTAXnIz3OBxiPjRZ2uqutUlPZrBsw`
 
+[⬆ Back to index](#level-index)
+
 ## Level 23 → 24 — Cron Jobs & Script Execution
 
 **Objective:** Retrieve the password for `bandit24` by exploiting a cron job that executes scripts owned by `bandit23`.
@@ -630,6 +666,8 @@ cat /tmp/password.txt
 
 
 **Password:** `hVQMk3lJNsmQ7VF3ubyrNNBom7BOgVXv`
+
+[⬆ Back to index](#level-index)
 
 
 ## Level 24 → 25 — Brute-Force Attack
@@ -682,18 +720,7 @@ The correct PIN turned out to be `1141`, and the service returned the password f
 
 **Password:** `SoHfqMOEqIX2IYKVciZxvgpR9a2Djx4P`
 
-
-
-
-
-
-
-
-
-
-
-
-
+[⬆ Back to index](#level-index)
 
 
 ## Level 25 → 26 — SSH & Shell Escape
@@ -761,6 +788,8 @@ This launches Bash and gives us an interactive shell as `bandit26`.
 
 **Password:** `jHdv2ELQhT22BkprMNDjybZDAkw1zeBJ`
 
+[⬆ Back to index](#level-index)
+
 ## Level 26 → 27 — Setuid Binary
 
 **Objective:** Retrieve the password for `bandit27` using a Setuid executable owned by `bandit27`.
@@ -797,6 +826,8 @@ The binary runs the command we provide with `bandit27` privileges, which allows 
 
 **Password:** `STJLJBRRphMxKB392CT4iOr5CbzPU9ER`
 
+[⬆ Back to index](#level-index)
+
 ## Level 27 → 28 — Git Repository
 
 **Objective:** Clone a remote Git repository and retrieve the password for `bandit28`.
@@ -829,6 +860,8 @@ The README contains the password for the next level.
 <img width="642" height="159" alt="image" src="https://github.com/user-attachments/assets/445ac8c0-2261-4f78-849b-5f6fa74f1d3e" />
 
 **Password:** `y8Yd2ssKcpHpud7UvOSOxwamRMzIGIeQ`
+
+[⬆ Back to index](#level-index)
 
 
 # Bandit Level 28 → Level 29
@@ -873,6 +906,8 @@ Now we can read the previous version of the file, where the password is still vi
 
 **Password:** `Em7eGtqaMySwNFjCpwzzHhLhospOcdt0`
 
+[⬆ Back to index](#level-index)
+
 
 # Bandit Level 29 → Level 30
 
@@ -905,6 +940,8 @@ cat README.md
 
 **Password:** `jq9Dfg2rXsfYsWMgFuKlXhphjdH7USgX`
 
+[⬆ Back to index](#level-index)
+
 
 # Bandit Level 30 → Level 31
 
@@ -933,6 +970,8 @@ git show secret
 **Password:** `82NkymblpGBYmIXG6ZQ8YldBYstHpfUf`
 
 
+[⬆ Back to index](#level-index)
+
 
 # Bandit Level 31 → Level 32
 
@@ -957,6 +996,8 @@ When pushing our commit, Git asks us to authenticate with credentials. We can us
 **Password:** `pWuj5jBQ6IgV0NXwiH6g1pXRF8S1YvbT`
 
 
+[⬆ Back to index](#level-index)
+
 # Bandit Level 32 → Level 33
 
 Upon connecting via SSH, we get the following:
@@ -980,6 +1021,8 @@ cat /etc/bandit_pass/bandit33
 <img width="913" height="507" alt="Bandit33 password" src="https://github.com/user-attachments/assets/b1c53785-8c85-41f7-bbfb-3c8bdb25dc11" />
 
 **Password:** `u4P2CyPOwPGLe94RdD9Uo2FxFwvnFswM`
+
+[⬆ Back to index](#level-index)
 
 And that's a wrap for the Bandit wargame on OverTheWire! Hope you enjoyed the walkthrough. See you in the next one! :)
 
