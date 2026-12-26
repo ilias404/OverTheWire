@@ -890,7 +890,7 @@ git show secret
 
 
 
-# Bandit Level 30 → Level 31
+# Bandit Level 31 → Level 32
 
 After cloning the repo and trying to read the `README.md` file, we get the following:
 
@@ -911,4 +911,31 @@ When pushing our commit, Git asks us to authenticate with credentials. We can us
 <img width="918" height="778" alt="Authentication and successful push" src="https://github.com/user-attachments/assets/17670bf1-7759-4ea9-971d-76028e73ad7b" />
 
 **Password:** `pWuj5jBQ6IgV0NXwiH6g1pXRF8S1YvbT`
+
+
+# Bandit Level 32 → Level 33
+
+Upon connecting via SSH, we get the following:
+
+<img width="304" height="204" alt="Uppercase shell" src="https://github.com/user-attachments/assets/a7f9ad28-6af8-4feb-a61d-4bef88e66ae3" />
+
+To escape the uppercase shell, we can enter `$0` to spawn a new shell. Let's try it and see if it works.
+
+```bash
+$0
+```
+
+<img width="122" height="87" alt="New shell" src="https://github.com/user-attachments/assets/cc4459b3-372a-480f-96b4-b02b3f3880ba" />
+
+Nice! We now have access to a normal shell. Let's retrieve the password for `bandit33`.
+
+```bash
+cat /etc/bandit_pass/bandit33
+```
+
+<img width="913" height="507" alt="Bandit33 password" src="https://github.com/user-attachments/assets/b1c53785-8c85-41f7-bbfb-3c8bdb25dc11" />
+
+**Password:** `u4P2CyPOwPGLe94RdD9Uo2FxFwvnFswM`
+
+
 
