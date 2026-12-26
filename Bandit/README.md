@@ -3,6 +3,47 @@
 My walkthrough of [OverTheWire Bandit](https://overthewire.org/wargames/bandit/), documenting the commands I use and how I solve each Linux challenge.
 
 
+## Level Index
+
+| Level | Summary |
+|---|---|
+| [0](#level-0--ssh-access) | Connect to the server over SSH |
+| [0 → 1](#level-0--1--reading-files) | Read a file with `cat` |
+| [1 → 2](#level-1--2--special-filenames) | Read a file named `-` |
+| [2 → 3](#level-2--3--spaces-in-filenames) | Handle spaces and dashes in a filename |
+| [3 → 4](#level-3--4--hidden-files) | List hidden files with `ls -la` |
+| [4 → 5](#level-4--5--file-identification) | Identify readable files with `file` |
+| [5 → 6](#level-5--6--searching-by-file-attributes) | Find a file by size and type |
+| [6 → 7](#level-6--7--file-ownership) | Find a file by owner and group |
+| [7 → 8](#level-7--8--searching-text) | Search text with `grep` |
+| [8 → 9](#level-8--9--finding-unique-lines) | Isolate a unique line with `sort` and `uniq` |
+| [9 → 10](#level-9--10--extracting-printable-strings) | Extract text from data with `strings` |
+| [10 → 11](#level-10--11--base64-decoding) | Decode Base64 |
+| [11 → 12](#level-11--12--rot13) | Reverse ROT13 with `tr` |
+| [12 → 13](#level-12--13--hexdump--recursive-decompression) | Rebuild a hexdump and decompress its layers |
+| [13 → 14](#level-13--14--ssh-private-key-authentication) | Log in with an SSH private key |
+| [14 → 15](#level-14--15--nmap--netcat) | Send data to a local port with `nc` |
+| [15 → 16](#level-15--16--ssltls-with-openssl) | Connect over SSL/TLS with `openssl` |
+| [16 → 17](#level-16--17--nmap--ssltls) | Scan a port range for the right SSL service |
+| [17 → 18](#level-17--18--comparing-files) | Compare two files with `diff` |
+| [18 → 19](#level-18--19--bypassing-the-login-shell) | Run a command without an interactive shell |
+| [19 → 20](#level-19--20--setuid-binary) | Read a file through a setuid binary |
+| [20 → 21](#level-20--21--setuid--netcat) | Pair a Netcat listener with a setuid binary |
+| [21 → 22](#level-21--22--cron-jobs) | Inspect a cron job and its script |
+| [22 → 23](#level-22--23--cron-jobs--md5-hashing) | Predict an MD5-based filename |
+| [23 → 24](#level-23--24--cron-jobs--script-execution) | Get cron to run your own script |
+| [24 → 25](#level-24--25--brute-force-attack) | Brute-force a 4-digit PIN with Python |
+| [25 → 26](#level-25--26--ssh--shell-escape) | Escape from `more` through `vi` |
+| [26 → 27](#level-26--27--setuid-binary) | Use another setuid binary |
+| [27 → 28](#level-27--28--git-repository) | Clone a Git repository |
+| [28 → 29](#bandit-level-28--level-29) | Recover data from commit history |
+| [29 → 30](#bandit-level-29--level-30) | Look in other branches |
+| [30 → 31](#bandit-level-30--level-31) | Inspect Git tags |
+| [31 → 32](#bandit-level-31--level-32) | Commit and push a file |
+| [32 → 33](#bandit-level-32--level-33) | Escape an uppercase shell |
+
+---
+
 ---
 
 ## Level 0 — SSH Access
