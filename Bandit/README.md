@@ -56,6 +56,9 @@ ssh bandit0@bandit.labs.overthewire.org -p 2220
 
 <img width="823" height="779" alt="Level 0 SSH connection" src="https://github.com/user-attachments/assets/f7744525-6354-4721-a1e3-193cceed9db3" />
 
+
+[⬆ Back to index](#level-index)
+
 ## Level 0 → 1 — Reading Files
 
 **Objective:** Find the password in `readme`, located in the home directory.
