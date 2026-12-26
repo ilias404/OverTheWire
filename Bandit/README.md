@@ -890,17 +890,25 @@ git show secret
 
 
 
-
 # Bandit Level 30 → Level 31
 
 After cloning the repo and trying to read the `README.md` file, we get the following:
 
-<img width="595" height="274" alt="image" src="https://github.com/user-attachments/assets/7a3d2663-2245-49a5-a909-e607bdeecf62" />
+<img width="607" height="165" alt="README output" src="https://github.com/user-attachments/assets/010d8188-eca2-462f-b4e5-f71b8bdb1fa1" />
 
-lets try and create a file named key.txt with the content "may i come in?"
+Let's try creating a file named `key.txt` with the content `May I come in?`.
 
+```bash
+echo "May I come in?" > key.txt
+git add key.txt
+git commit -m "Add key.txt"
+```
 
+<img width="691" height="406" alt="Creating and committing key.txt" src="https://github.com/user-attachments/assets/8524fe6c-5851-45ee-b71f-d70257db7938" />
 
+When pushing our commit, Git asks us to authenticate with credentials. We can use dummy credentials.
 
+<img width="918" height="778" alt="Authentication and successful push" src="https://github.com/user-attachments/assets/17670bf1-7759-4ea9-971d-76028e73ad7b" />
 
+**Password:** `pWuj5jBQ6IgV0NXwiH6g1pXRF8S1YvbT`
 
