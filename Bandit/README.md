@@ -888,3 +888,19 @@ git show secret
 
 **Password:** `82NkymblpGBYmIXG6ZQ8YldBYstHpfUf`
 
+
+
+
+# Bandit Level 30 → Level 31
+
+After cloning the repo and trying to read the `README.md` file, we get the following:
+
+<img width="595" height="274" alt="image" src="https://github.com/user-attachments/assets/7a3d2663-2245-49a5-a909-e607bdeecf62" />
+
+lets try and create a file named key.txt with the content "may i come in?"
+
+
+
+
+
+
