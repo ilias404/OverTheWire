@@ -937,5 +937,5 @@ cat /etc/bandit_pass/bandit33
 
 **Password:** `u4P2CyPOwPGLe94RdD9Uo2FxFwvnFswM`
 
-
+And that's a wrap for the Bandit wargame on OverTheWire! Hope you enjoyed the walkthrough. See you in the next one! :)
 
