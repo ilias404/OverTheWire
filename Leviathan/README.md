@@ -49,4 +49,55 @@ Bingo.
 
 ## Leviathan 1 → 2
 
+> `ltrace` is a Linux debugging and dynamic-analysis utility that intercepts and records calls a program makes to shared libraries, along with received signals and (optionally) system calls.
+
+Let's start by listing the contents of the current directory.
+
+<img width="637" height="178" alt="image" src="https://github.com/user-attachments/assets/4d12503c-b5cc-4230-b9a7-58d3c2a92fc6" />
+
+Interesting, we see a binary file named `check`. Let's execute it and see what it does.
+
+<img width="303" height="84" alt="image" src="https://github.com/user-attachments/assets/b75d56c3-94be-4254-aa72-5d16dc4820a2" />
+
+Looks like it checks for a password. If we provide the correct one, it might give us access to a shell with the privileges of `leviathan2`.
+
+Let's use `ltrace` and see if we can find something interesting:
+
+<img width="682" height="267" alt="image" src="https://github.com/user-attachments/assets/b03e1fa6-d9aa-44f8-b877-007b57483d8a" />
+
+Well, it looks like the program compares our input with the string `sex`. So, if we enter `sex` as our password...
+
+<img width="306" height="66" alt="image" src="https://github.com/user-attachments/assets/e3fc6670-c602-45c6-be82-8d84361ca35b" />
+
+Nice! Looks like we got a shell. Now let's search for the password of `leviathan2` inside `/etc/leviathan_pass`:
+
+<img width="366" height="98" alt="image" src="https://github.com/user-attachments/assets/515ac21e-acd5-4cdb-b2bb-8f41d10e0c58" />
+
+**Password:** `ERJ9jTYWXE`
+
+## Leviathan 2 → 3
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
