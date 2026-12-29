@@ -148,10 +148,19 @@ Time to retrieve the password:
 **Password:** `XIyBbRwAPt`
 
 
+## Leviathan 4 → 5
 
+Upon listing the contents of the home directory, we find a particularly interesting directory called `.trash`. Let's see what it contains:
 
+<img width="905" height="136" alt="image" src="https://github.com/user-attachments/assets/2f9f5869-108c-4dce-b904-481164e393e8" />
 
+Looks like we have a file containing a sequence of binary digits. Let's try converting it from binary to text and see what it says:
 
+<img width="608" height="503" alt="image" src="https://github.com/user-attachments/assets/b5c4574e-3959-403c-9bae-3836e08ec6f8" />
+
+Well, looks like we've found our password for the next level!
+
+**Password:** `Bub9gZ3BGU`
 
 
 
