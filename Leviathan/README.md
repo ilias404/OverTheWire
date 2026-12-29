@@ -164,10 +164,23 @@ Well, looks like we've found our password for the next level!
 
 
 
+## Leviathan 5 → 6
 
+Upon listing the contents of the home directory, we find a SUID binary named `leviathan5`. Let's see what it does:
 
+<img width="532" height="164" alt="image" src="https://github.com/user-attachments/assets/12223b7f-aaa6-4687-b73b-b21677b7c097" />
 
+Looks like it tries to open a file located at `/tmp/file.log`. Let's see if we can create this file to better understand what the binary does:
 
+<img width="486" height="606" alt="image" src="https://github.com/user-attachments/assets/f0df8a95-1928-4a97-950b-52dae4e7c109" />
+
+Seems like it reads the contents of `/tmp/file.log` and deletes it afterwards.
+
+Let's see if we can use a symbolic link to redirect the program to `/etc/leviathan_pass/leviathan6` instead:
+
+<img width="692" height="85" alt="image" src="https://github.com/user-attachments/assets/4ce793e6-1cbe-46b7-84d1-f87b7c70c7fe" />
+
+**Password:** `JRGj9iWNOb`
 
 
 
