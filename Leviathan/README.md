@@ -119,14 +119,33 @@ Let's read the password for `leviathan3` from `/etc/leviathan_pass`:
 
 **Password:** `PiEpxxknZH`
 
+## Leviathan 3 → 4
 
+Upon listing the contents of the home directory, we find a SUID binary named `level3`. Let's see what it does:
 
+<img width="318" height="94" alt="image" src="https://github.com/user-attachments/assets/893fb9fa-6583-492c-aae8-ae90a2487d38" />
 
+Looks like it asks us for a password. Let's use `ltrace` to investigate what's happening behind the scenes:
 
+<img width="462" height="220" alt="image" src="https://github.com/user-attachments/assets/629f0e81-6fdb-4b12-8bc4-95e43e80eb16" />
 
+Seems like it compares our input against `snlprintf`. Let's use it as our password and see what happens:
 
+<img width="452" height="256" alt="image" src="https://github.com/user-attachments/assets/53f301f8-6633-40ad-a6c1-52ca3d4bc16b" />
 
+Nice! We got a shell. However, after running `whoami`, it looks like we're still running as `leviathan3`.
 
+Let's try executing the `level3` binary again from this new shell:
+
+<img width="296" height="128" alt="image" src="https://github.com/user-attachments/assets/b71112a7-9026-4456-9065-eb92207ae85c" />
+
+It worked, and we now have a shell as `leviathan4`!
+
+Time to retrieve the password:
+
+<img width="376" height="73" alt="image" src="https://github.com/user-attachments/assets/ce4b5dfe-a1e4-45e9-b223-9e805742ce78" />
+
+**Password:** `XIyBbRwAPt`
 
 
 
