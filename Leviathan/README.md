@@ -77,6 +77,48 @@ Nice! Looks like we got a shell. Now let's search for the password of `leviathan
 
 ## Leviathan 2 → 3
 
+Let's start by listing the contents of the current directory:
+
+```bash
+ls -la
+```
+
+<img width="628" height="176" alt="image" src="https://github.com/user-attachments/assets/e3c59210-e2b5-4e40-8aad-7a9bcdd2d568" />
+
+Looks like we have another binary to work with. Let's see what this one does.
+
+<img width="335" height="86" alt="image" src="https://github.com/user-attachments/assets/2417b9b3-a800-4551-b594-ba55ce367714" />
+
+Looks like it's a file printer, which means...
+
+<img width="626" height="63" alt="image" src="https://github.com/user-attachments/assets/f8e6f1d5-b874-4b36-af19-83b968ce0fe7" />
+
+Should've guessed... Anyways, looks like we're going to need a different approach.
+
+First, let's check whether the file printer can print files from our current directory:
+
+<img width="583" height="175" alt="image" src="https://github.com/user-attachments/assets/9ab65d2d-3bb8-4c32-a10b-4d082b679510" />
+
+Looks like it does. Let's use `ltrace` to investigate what happens behind the scenes:
+
+<img width="848" height="346" alt="image" src="https://github.com/user-attachments/assets/a611750a-611b-4118-b0ec-568485b700ee" />
+
+Looks like the command being executed is `/bin/cat %s`, with `%s` replaced by the filename we provide.
+
+Since the program uses `system()` to execute the command, we might be able to exploit **command injection** by supplying a filename containing shell metacharacters.
+
+Let's try creating a file named `file;sh`. In the best-case scenario, we might be able to trigger a shell:
+
+<img width="722" height="270" alt="image" src="https://github.com/user-attachments/assets/b3f7ca29-a8ea-45bf-9d08-3e8a864e6afa" />
+
+Bingo! We got a shell.
+
+Let's read the password for `leviathan3` from `/etc/leviathan_pass`:
+
+<img width="364" height="129" alt="image" src="https://github.com/user-attachments/assets/2ea3e202-5b69-454b-9384-8211d876b48b" />
+
+**Password:** `PiEpxxknZH`
+
 
 
 
