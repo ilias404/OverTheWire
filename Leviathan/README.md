@@ -286,4 +286,3 @@ Bingo! We get a shell with `leviathan7` privileges. Now we can retrieve the pass
 
 Leviathan shows how small mistakes can lead to privilege escalation: hardcoded passwords, unsafe `system()` calls, symlink following and secrets left in files. The main tools used were `ltrace`, `gdb` and `grep`.
 
-[⬆ Back to Index](#index)
