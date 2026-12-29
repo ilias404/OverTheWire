@@ -184,3 +184,79 @@ Let's see if we can use a symbolic link to redirect the program to `/etc/leviath
 
 
 
+
+
+
+
+## Leviathan 6 → 7
+
+Upon listing the contents of the home directory, we find a SUID binary named `leviathan6`. Let's see what it does using `ltrace`:
+
+<img width="640" height="234" alt="image" src="https://github.com/user-attachments/assets/b532bb6d-b587-45ce-8f8d-9650c9546cd1" />
+
+Looks like the program takes a number as an argument and converts it into an integer using `atoi()`. However, providing an arbitrary number gives us a `Wrong` message.
+
+<img width="556" height="139" alt="image" src="https://github.com/user-attachments/assets/a791c29b-d213-41bb-b68c-76d9690ecbf6" />
+
+Let's try inspecting the binary with GDB to understand how it checks our input:
+
+> GDB (GNU Project Debugger) is a command-line debugger that lets you start, pause, inspect, and modify running or crashed programs natively, remotely, or on simulators across Unix-like systems, Windows, and macOS. It supports languages including C, C++, Rust, Go, Fortran, Ada, and Assembly.
+
+```bash
+gdb ./leviathan6
+```
+
+After setting a breakpoint at `main`, we can disassemble the function:
+
+```gdb
+break main
+run 4444
+disassemble main
+```
+
+<img width="528" height="1021" alt="image" src="https://github.com/user-attachments/assets/18f369a9-420c-4b54-8b83-7eba56ce9cda" />
+
+Looking through the assembly instructions, we find this interesting line:
+
+```asm
+movl $0x1bd3, -0xc(%ebp)
+```
+
+This instruction stores the value `0x1bd3` in the program's memory. Since the value is written in hexadecimal, converting it to decimal gives us `7123`.
+
+A little further down, we find a `cmp` instruction that compares our input (after being converted by `atoi()`) against this stored value.
+
+So, let's try running the binary with `7123`:
+
+```bash
+./leviathan6 7123
+```
+
+Bingo! We get a shell with leviathan7 privileges. Now we can retrieve the password:
+
+<img width="357" height="58" alt="image" src="https://github.com/user-attachments/assets/47448afc-6c1d-4a31-b473-b6ee2e896c44" />
+
+**Password:** `3zrlkaPTfH`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
