@@ -18,6 +18,14 @@ My walkthroughs of the [OverTheWire](https://overthewire.org/wargames/) wargames
 - **Scripting:** PIN brute-forcing with Python
 - **Git:** commit history, branches, tags and pushing
 
+## Skills practised in Leviathan
+
+- **Enumeration:** hidden files, backups and leftover data
+- **Dynamic analysis:** tracing library calls with `ltrace`
+- **Reverse engineering:** reading disassembly in GDB
+- **Privilege escalation:** SUID abuse, command injection and symlink attacks
+
+
 ## Spoiler notice
 
 These walkthroughs contain full solutions, so try each level yourself first.
