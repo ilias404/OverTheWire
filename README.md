@@ -7,6 +7,7 @@ My walkthroughs of the [OverTheWire](https://overthewire.org/wargames/) wargames
 | Wargame | Focus | Levels | Walkthrough |
 |---|---|---|---|
 | [Bandit](https://overthewire.org/wargames/bandit/) | Linux, SSH, networking and Git fundamentals | 0 → 33 | [Read](Bandit/README.md) |
+| [Leviathan](https://overthewire.org/wargames/leviathan/) | SUID binaries and privilege escalation | 0 → 7 | [Read](Leviathan/README.md) |
 
 ## Skills practised in Bandit
 
