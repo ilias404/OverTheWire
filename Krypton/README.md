@@ -84,19 +84,76 @@ Here, `M-ZA-L` represents the alphabet shifted by 12 positions, while `A-Za-z` r
 
 
 
+## Krypton Level 3 → Level 4
 
+This level introduces **frequency analysis**, a cryptanalysis technique used to break monoalphabetic substitution ciphers by studying the frequency of letters and recurring patterns in ciphertext.
 
+The challenge gives us two important advantages:
 
+- All messages are written in American English.
+- All four ciphertext files use the same substitution key.
 
+This means we can use the three longer intercepted messages to analyse the substitution and decrypt the much shorter password ciphertext.
 
+### Letter frequency analysis
 
+In English, some letters appear much more frequently than others. For example, `E` is generally the most common letter, followed by letters such as `T`, `A`, `O`, `I`, and `N`.
 
+The approximate frequency order of English letters is:
 
+```text
+ETAOINSHRDLCUMWFGYPBVKXJQZ
+```
 
+<img width="122" height="547" alt="image" src="https://github.com/user-attachments/assets/8d17281a-32d0-4475-8ab8-db8a9d299045" />
 
+Let's combine the three intercepted messages and count how often each ciphertext letter appears.
 
+```bash
+cat found1 found2 found3 | tr -cd 'A-Z' | fold -w1 | sort | uniq -c | sort -nr
+```
 
+<img width="1044" height="540" alt="image" src="https://github.com/user-attachments/assets/b6ba1173-5336-4329-8fd7-bba7fc0457b1" />
 
+Based on the frequency results, we can arrange the ciphertext letters from most frequent to least frequent:
+
+```text
+SQJUBNGCDZVWMYTXKELAFIORHP
+```
+
+This gives us an initial approximation of the substitution alphabet.
+
+### Attempting a manual substitution
+
+Now we can map the ciphertext letters to the corresponding letters in our estimated English frequency order.
+
+We can use the `tr` command to perform the substitution:
+
+```bash
+tr "SQJUBNGCDZVWMYTXKELAFIORHP" "ETAOINSRHDLUCMFYWGPBVKXQJZ"
+```
+
+<img width="1028" height="47" alt="image" src="https://github.com/user-attachments/assets/41a49f89-27d2-4933-bd0b-3c2d9c21ad90" />
+
+As expected, the result is not fully readable. This is because letter frequency alone isn't sufficient to recover the substitution accurately. Several letters can have similar frequencies, and their actual distribution depends on the plaintext.
+
+We therefore need to consider additional patterns, such as common letter combinations, trigrams, and word structures.
+
+### Using Quipqiup
+
+Instead of continuing to guess each substitution manually, we can use [Quipqiup](https://quipqiup.com/), an online monoalphabetic substitution cipher solver.
+
+It analyses the ciphertext using English language patterns and attempts to recover the original plaintext.
+
+Since all four messages were encrypted using the same key, we can combine `found1`, `found2`, `found3`, and `krypton4` and provide them to the solver.
+
+<img width="795" height="448" alt="image" src="https://github.com/user-attachments/assets/fced6758-83b6-4b25-9ffe-0d24b91d67a7" />
+
+The solver successfully identifies the substitution and reveals the original plaintext.
+
+<img width="757" height="175" alt="image" src="https://github.com/user-attachments/assets/0a9e619a-43bd-4488-baa4-0caf29090642" />
+
+**Password:** `BRUTE`
 
 
 
