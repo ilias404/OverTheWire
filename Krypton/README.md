@@ -151,12 +151,24 @@ The solver successfully identifies the substitution and reveals the original pla
 
 **Password:** `BRUTE`
 
-
-
 ## Krypton Level 4 → Level 5
 
+First, let's give the Vigenère solver a sample of the ciphertext from `found1`.
+
+Using the online tool [Vigenère Solver](https://www.guballa.de/vigenere-solver), we can analyse the ciphertext and recover the encryption key.
 
 
+<img width="835" height="780" alt="image" src="https://github.com/user-attachments/assets/571fd017-d439-4263-abf7-1a5b7092c050" />
+
+The recovered key is `frekey`.
+
+Now that we have the key, we can decrypt the target file `krypton5`.
+
+<img width="793" height="366" alt="image" src="https://github.com/user-attachments/assets/35e1b8cd-6595-4b22-bdf3-3839dc34455c" />
+
+**Password:** `CLEARTEXT`
+
+## Krypton Level 5 → Level 6
 
 
 
