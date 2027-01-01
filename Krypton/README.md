@@ -50,3 +50,55 @@ cat krypton2 | tr 'A-Za-z' 'N-ZA-Mn-za-m'
 The decrypted message reveals the password for the next level.
 
 **Password:** `ROTTEN`
+
+
+
+
+## Krypton Level 2 → Level 3
+
+The password is stored in `/krypton/krypton2/krypton3` and is encrypted using a Caesar Cipher.
+
+We know that the `encrypt` binary uses the key stored in `keyfile.dat`. However, instead of trying to access the key directly, we can use the encryption program to discover the shift value.
+
+To do so, we'll create a text file containing `AAA` and encrypt it using the provided binary.
+
+<img width="705" height="219" alt="image" src="https://github.com/user-attachments/assets/0e78d830-a245-49b2-8722-64d28232a8c3" />
+
+As we can see, `AAA` becomes `MMM`. This tells us that the alphabet has been shifted by 12 positions.
+
+Now that we know the encryption key, we can reverse the substitution to decrypt the password.
+
+We can use the `tr` command with the following mapping:
+
+```bash
+cat /krypton/krypton2/krypton3 | tr 'M-ZA-Lm-za-l' 'A-Za-z'
+```
+
+Here, `M-ZA-L` represents the alphabet shifted by 12 positions, while `A-Za-z` represents the original alphabet.
+
+<img width="897" height="63" alt="image" src="https://github.com/user-attachments/assets/49f840a3-9f29-4b99-8ef3-bc0f4b76fbbc" />
+
+**Password:** `CAESARISEASY`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
