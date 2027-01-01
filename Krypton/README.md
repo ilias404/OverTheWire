@@ -80,10 +80,6 @@ Here, `M-ZA-L` represents the alphabet shifted by 12 positions, while `A-Za-z` r
 
 **Password:** `CAESARISEASY`
 
-
-
-
-
 ## Krypton Level 3 → Level 4
 
 This level introduces **frequency analysis**, a cryptanalysis technique used to break monoalphabetic substitution ciphers by studying the frequency of letters and recurring patterns in ciphertext.
@@ -154,6 +150,46 @@ The solver successfully identifies the substitution and reveals the original pla
 <img width="757" height="175" alt="image" src="https://github.com/user-attachments/assets/0a9e619a-43bd-4488-baa4-0caf29090642" />
 
 **Password:** `BRUTE`
+
+
+
+## Krypton Level 4 → Level 5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
