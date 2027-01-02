@@ -170,10 +170,22 @@ Now that we have the key, we can decrypt the target file `krypton5`.
 
 ## Krypton Level 5 → Level 6
 
+> FA can break a known key length as well. Lets try one last polyalphabetic cipher, but this time the key length is unknown. Note: the text is writen in American English
+> Enjoy.
 
+Using [quipqiup](https://quipqiup.com/) again, we can analyse the ciphertext and recover the Vigenère key.
 
+<img width="550" height="491" alt="image" src="https://github.com/user-attachments/assets/48a8f92d-b438-4bc6-94ff-984cba5feed4" />
 
+The recovered key is `KEYLENGTH`.
 
+Now that we have the key, let's decrypt the target file to reveal the password.
+
+<img width="782" height="363" alt="image" src="https://github.com/user-attachments/assets/ad05c248-8481-484c-98b1-8a5e4fe00963" />
+
+**Password:** `RANDOM`
+
+## Krypton Level 6 → Level 7
 
 
 
