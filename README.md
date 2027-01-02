@@ -8,6 +8,7 @@ My walkthroughs of the [OverTheWire](https://overthewire.org/wargames/) wargames
 |---|---|---|---|
 | [Bandit](https://overthewire.org/wargames/bandit/) | Linux, SSH, networking and Git fundamentals | 0 → 33 | [Read](Bandit/README.md) |
 | [Leviathan](https://overthewire.org/wargames/leviathan/) | SUID binaries and privilege escalation | 0 → 7 | [Read](Leviathan/README.md) |
+| [Krypton](https://overthewire.org/wargames/krypton/) | Classical cryptography and cryptanalysis | 0 → 7 | [Read](Krypton/README.md) |
 
 ## Skills practised in Bandit
 
@@ -25,6 +26,13 @@ My walkthroughs of the [OverTheWire](https://overthewire.org/wargames/) wargames
 - **Reverse engineering:** reading disassembly in GDB
 - **Privilege escalation:** SUID abuse, command injection and symlink attacks
 
+## Skills practised in Krypton
+
+- **Encoding and rotation:** Base64, ROT13 and Caesar shifts
+- **Cryptanalysis:** frequency analysis on substitution ciphers
+- **Polyalphabetic ciphers:** breaking Vigenère with known and unknown key lengths
+- **Stream ciphers:** recovering a keystream with chosen plaintext
+- **Scripting:** decryption with Python
 
 ## Spoiler notice
 
