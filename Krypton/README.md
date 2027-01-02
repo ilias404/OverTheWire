@@ -187,7 +187,60 @@ Now that we have the key, let's decrypt the target file to reveal the password.
 
 ## Krypton Level 6 → Level 7
 
+Upon listing our files, we find an executable called `encrypt6`, which is used to encrypt the password stored in `krypton7`.
 
+<img width="576" height="63" alt="image" src="https://github.com/user-attachments/assets/2b20b0fc-165f-430f-a3c9-1f11bcc93480" />
+
+Let's create a temporary folder and start solving this challenge:
+
+<img width="676" height="118" alt="image" src="https://github.com/user-attachments/assets/1387bf7e-d2c4-4ae4-a54c-91db3b90d0a8" />
+
+Now, to recover the keystream, we'll use a **known-plaintext attack**. The idea is to encrypt text that we already know (`AAAAAAAA...`) and compare it with the resulting ciphertext.
+
+We can do this because `A` corresponds to `0` in the alphabet representation (`A = 0`, `B = 1`, etc.). Therefore, encrypting a sequence of `A` characters allows us to identify the keystream.
+
+<img width="1471" height="80" alt="image" src="https://github.com/user-attachments/assets/399c0d19-c5bd-42a2-8e2b-edc5af655b22" />
+
+The resulting keystream is:
+
+```text
+EICTDGYIYZKTHNSIRFXYCPFUEOCKRN
+```
+
+### Decrypting the password
+
+Now let's retrieve the encrypted password:
+
+```bash
+cat /krypton/krypton6/krypton7
+```
+
+We get:
+
+```text
+PNUKLYLWRQKGKBE
+```
+
+Since encryption uses the keystream, we can reverse the process by subtracting each keystream character from its corresponding ciphertext character. We use modulo 26 to keep the result within the alphabet.
+
+The following Python script automates the decryption:
+
+```python
+ciphertext = "PNUKLYLWRQKGKBE"
+keystream = "EICTDGYIYZKTHNS"
+
+plaintext = ""
+
+for c, k in zip(ciphertext, keystream):
+    p = (ord(c) - ord('A') - (ord(k) - ord('A'))) % 26
+    plaintext += chr(p + ord('A'))
+
+print("Password:", plaintext)
+```
+
+<img width="509" height="246" alt="image" src="https://github.com/user-attachments/assets/8467c062-3769-4266-b418-a972b2c35386" />
+
+**Password:** `LFSRISNOTRANDOM`
 
 
 
